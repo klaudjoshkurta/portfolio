@@ -58,9 +58,9 @@ function HeroPill({
     children: React.ReactNode;
 }) {
     return (
-        <span className="mx-0.5 inline-flex items-center gap-2.5 rounded-[0.6em] bg-[#f6f6f6] py-0.5 pr-[0.35em] pl-[0.2em] align-middle leading-[1.3] whitespace-nowrap text-[#111] group-data-[theme=dark]:bg-white/6 group-data-[theme=dark]:text-[#f2f2f2] group-data-[theme=system]:dark:bg-white/6 group-data-[theme=system]:dark:text-[#f2f2f2] max-[600px]:gap-1.5">
+        <span className="mx-0.5 inline-flex items-center gap-2.5 rounded-full bg-white py-0.5 pr-[0.35em] pl-[0.2em] align-middle leading-[1.3] whitespace-nowrap text-[#111] group-data-[theme=dark]:bg-white/6 group-data-[theme=dark]:text-[#f2f2f2] group-data-[theme=system]:dark:bg-white/6 group-data-[theme=system]:dark:text-[#f2f2f2] max-[600px]:gap-1.5">
             <span
-                className="inline-flex size-[0.95em] shrink-0 items-center justify-center rounded-[40%] text-[#111] [&>svg]:size-[0.62em]"
+                className="inline-flex size-[0.95em] shrink-0 items-center justify-center rounded-full text-[#111] [&>svg]:size-[0.62em]"
                 style={{ backgroundColor: color }}
             >
                 <Icon aria-hidden="true" />
