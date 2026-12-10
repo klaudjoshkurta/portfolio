@@ -5,7 +5,10 @@ import { createReader } from "@keystatic/core/reader";
 import config from "../../keystatic.config";
 import Header from "@/components/header";
 import {
+    RiAndroidLine,
     RiArrowRightUpLine,
+    RiGooglePlayLine,
+    RiMagicLine,
     RiGithubFill,
     RiLinkedinBoxFill,
     RiMailLine,
@@ -13,8 +16,8 @@ import {
 
 const reader = createReader(process.cwd(), config);
 
-const title = "Klaudjo Shkurta | Full-stack Web & Mobile Developer";
-const description = "Klaudjo Shkurta is a software engineer in Athens building web and mobile apps with TypeScript, React, React Native, Vue, and Next.js.";
+const title = "Klaudjo Shkurta | Native Android Developer";
+const description = "Klaudjo Shkurta is a software engineer in Athens building native Android apps with Kotlin, Jetpack Compose, Coroutines, Room, and Hilt.";
 
 export const metadata: Metadata = {
     title,
@@ -33,6 +36,53 @@ export const metadata: Metadata = {
         description,
     },
 };
+
+function HeroPill({
+    icon: Icon,
+    color,
+    children,
+}: {
+    icon: React.ElementType;
+    color: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <span className="mx-0.5 inline-flex items-center gap-2.5 rounded-[0.6em] bg-[#f6f6f6] py-0.5 pr-[0.35em] pl-[0.2em] align-middle leading-[1.3] whitespace-nowrap text-[#111] group-data-[theme=dark]:bg-white/6 group-data-[theme=dark]:text-[#f2f2f2] group-data-[theme=system]:dark:bg-white/6 group-data-[theme=system]:dark:text-[#f2f2f2] max-[600px]:gap-1.5">
+            <span
+                className="inline-flex size-[0.95em] shrink-0 items-center justify-center rounded-[40%] text-[#111] [&>svg]:size-[0.62em]"
+                style={{ backgroundColor: color }}
+            >
+                <Icon aria-hidden="true" />
+            </span>
+            {children}
+        </span>
+    );
+}
+
+function WaveIcon() {
+    return (
+        <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <g transform="rotate(-18 13 13)">
+                <path d="M18 11V6a2 2 0 0 0-4 0" />
+                <path d="M14 10V4a2 2 0 0 0-4 0v2" />
+                <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </g>
+            <path d="M2 7.5a6 6 0 0 1 2.5-4.5" />
+            <path d="M19.5 21.5a6 6 0 0 0 3-3" />
+        </svg>
+    );
+}
 
 export default async function Home() {
     const [home, experience, projectEntries] = await Promise.all([
@@ -72,9 +122,12 @@ export default async function Home() {
                 <p className="mb-7.75 text-lg leading-6">{content.name}</p>
                 <h1
                     id="headline"
-                    className="mx-auto max-w-175 bg-linear-to-b from-[oklch(21.3%_0_0)] to-[oklch(21.3%_0_0)]/35 group-data-[theme=dark]:from-[oklch(89.7%_0_0)] group-data-[theme=dark]:to-[oklch(89.7%_0_0)]/35 group-data-[theme=system]:dark:from-[oklch(89.7%_0_0)] group-data-[theme=system]:dark:to-[oklch(89.7%_0_0)]/35 bg-clip-text text-[60px] leading-16 font-normal tracking-[-1.2px] text-transparent max-[600px]:max-w-90 max-[600px]:text-[40px] max-[600px]:leading-11 max-[600px]:tracking-[-0.8px]"
+                    className="mx-auto max-w-160 text-[44px] leading-[1.75] font-medium tracking-[-0.9px] text-[#7a7a7a] group-data-[theme=dark]:text-[#8a8a8a] group-data-[theme=system]:dark:text-[#8a8a8a] max-[600px]:max-w-90 max-[600px]:text-[28px] max-[600px]:tracking-[-0.5px]"
                 >
-                    {content.headline}
+                    I build <HeroPill icon={RiAndroidLine} color="#f5f163">Android</HeroPill>{" "}
+                    apps, craft <HeroPill icon={RiMagicLine} color="#ec6cf2">Compose</HeroPill>{" "}
+                    UIs and ship them to{" "}
+                    <HeroPill icon={RiGooglePlayLine} color="#f26a3d">Google Play</HeroPill>
                 </h1>
             </section>
 
@@ -206,6 +259,34 @@ export default async function Home() {
                     </div>
                 </section>
             )}
+
+            <section
+                aria-labelledby="contact-cta-heading"
+                className="mx-auto mt-56.25 max-w-175 text-center max-[600px]:mt-28.75"
+            >
+                <h2
+                    id="contact-cta-heading"
+                    className="mx-auto max-w-120 text-[44px] leading-12 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-9.5 max-[600px]:tracking-[-0.6px]"
+                >
+                    {content.contactHeading ||
+                        "I enjoy building new things and improving what already exists."}
+                </h2>
+                <p className="mt-9 text-sm leading-6 text-[#898989] group-data-[theme=dark]:text-[#808080] group-data-[theme=system]:dark:text-[#808080]">
+                    {content.emailUrl ? (
+                        <a
+                            href={content.emailUrl}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-current/5 px-2.5 py-1 font-medium text-[#1b1b1b] transition-opacity hover:opacity-70 group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4]"
+                        >
+                            <WaveIcon />
+                            Say hello
+                        </a>
+                    ) : (
+                        "Say hello"
+                    )}
+                    , whether you have a project in mind or just want to
+                    connect.
+                </p>
+            </section>
         </main>
     );
 }
