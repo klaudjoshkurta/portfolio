@@ -19,6 +19,12 @@
     }
 }
 
+/* Sticker placement: the tilt and hover motion. The sticker artwork itself (outline, shadow) is part of each uploaded image. */
+@utility sticker {
+    rotate: var(--tilt, -8deg);
+    transition: rotate 300ms ease, scale 300ms ease;
+}
+
 body {
     background: var(--background);
     color: var(--foreground);
