@@ -31,6 +31,22 @@ export default config({
                     directory: "public/images/projects",
                     publicPath: "/images/projects/",
                 }),
+                linkLabel: fields.text({
+                    label: "Button label",
+                    description: "Text of the button in the project's bottom sheet that opens the URL, such as \"Join closed beta\". Leave empty for \"Open <title>\".",
+                }),
+                wordmark: fields.image({
+                    label: "Wordmark",
+                    description: "Optional logo with the app's name, shown at the top of the project's bottom sheet in place of the icon and title. Use a PNG or SVG with a transparent background, drawn for a light background.",
+                    directory: "public/images/projects",
+                    publicPath: "/images/projects/",
+                }),
+                wordmarkDark: fields.image({
+                    label: "Wordmark (dark mode)",
+                    description: "Optional version of the wordmark for dark mode, with light lettering. Leave empty to use the wordmark as it is.",
+                    directory: "public/images/projects",
+                    publicPath: "/images/projects/",
+                }),
                 summary: fields.markdoc({ label: "Summary" }),
             },
         }),

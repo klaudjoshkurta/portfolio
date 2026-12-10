@@ -5,10 +5,10 @@ import { createReader } from "@keystatic/core/reader";
 import config from "../../keystatic.config";
 import Header from "@/components/header";
 import { InlineScript } from "@/components/inline-script";
+import ProjectSheet from "@/components/project-sheet";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import {
     RiAndroidLine,
-    RiArrowRightUpLine,
     RiGooglePlayLine,
     RiMagicLine,
 } from "@remixicon/react";
@@ -160,7 +160,7 @@ export default async function Home() {
                                 );
                             }
 
-                            const { slug, title, url, icon, summary } = project;
+                            const { slug, title, url, linkLabel, icon, wordmark, wordmarkDark, summary } = project;
 
                             return (
                                 <li key={slug} style={slotStyle}>
@@ -180,28 +180,14 @@ export default async function Home() {
                                                 {title.charAt(0)}
                                             </span>
                                         )}
-                                        <h3 className="absolute bottom-0 translate-y-1 text-xs font-medium opacity-0 transition duration-200 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
-                                            {url ? (
-                                                <a
-                                                    href={url}
-                                                    className="inline-flex items-center gap-1 after:absolute after:inset-0"
-                                                >
-                                                    {title}
-                                                    <RiArrowRightUpLine
-                                                        size={12}
-                                                        aria-hidden="true"
-                                                    />
-                                                </a>
-                                            ) : (
-                                                title
-                                            )}
-                                        </h3>
-                                        <div className="sr-only">
-                                            {Markdoc.renderers.react(
-                                                Markdoc.transform(summary.children),
-                                                React,
-                                            )}
-                                        </div>
+                                        <ProjectSheet headingClassName="absolute bottom-0 translate-y-1 text-xs font-medium opacity-0 transition duration-200 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100" title={title} url={url} linkLabel={linkLabel} icon={icon} wordmark={wordmark} wordmarkDark={wordmarkDark}>
+                                            {summary.children.length > 0
+                                                ? Markdoc.renderers.react(
+                                                      Markdoc.transform(summary.children),
+                                                      React,
+                                                  )
+                                                : undefined}
+                                        </ProjectSheet>
                                     </article>
                                 </li>
                             );
