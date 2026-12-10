@@ -25,6 +25,13 @@
     transition: rotate 300ms ease, scale 300ms ease;
 }
 
+/* Theme switch: the toggle animates a circular clip on the new view itself, so turn off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
 body {
     background: var(--background);
     color: var(--foreground);

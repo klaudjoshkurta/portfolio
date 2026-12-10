@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.5 27 28.5" fill="none">
+  <defs>
+    <filter id="lift" filterUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="34" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0.2" stdDeviation="0.18" flood-color="#000" flood-opacity="0.22" result="edge" />
+      <feDropShadow in="edge" dx="0" dy="1" stdDeviation="0.9" flood-color="#000" flood-opacity="0.18" />
+    </filter>
+    <g id="rays" stroke-linecap="round">
+      <path d="M12 2.6V4.4M12 19.6V21.4M2.6 12H4.4M19.6 12H21.4M5.35 5.35L6.63 6.63M17.37 17.37L18.65 18.65M5.35 18.65L6.63 17.37M17.37 6.63L18.65 5.35" />
+    </g>
+  </defs>
+  <!-- White die-cut backing: the same shapes, thicker. -->
+  <g filter="url(#lift)">
+    <circle cx="12" cy="12" r="8.4" fill="#fff" />
+    <use href="#rays" stroke="#fff" stroke-width="6" />
+  </g>
+  <circle cx="12" cy="12" r="5.2" fill="#fbc13d" />
+  <use href="#rays" stroke="#fbc13d" stroke-width="2.2" />
+</svg>

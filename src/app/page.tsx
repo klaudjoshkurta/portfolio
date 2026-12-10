@@ -4,6 +4,8 @@ import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import config from "../../keystatic.config";
 import Header from "@/components/header";
+import { InlineScript } from "@/components/inline-script";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import {
     RiAndroidLine,
     RiArrowRightUpLine,
@@ -86,7 +88,13 @@ export default async function Home() {
         <main
             className="group min-h-screen bg-linear-to-b from-[#f8f8f8] to-[#ededed] to-65% px-6 pt-9.75 pb-24 max-[600px]:pb-16 text-[#303030] data-[theme=dark]:scheme-dark data-[theme=dark]:from-[#191919] data-[theme=dark]:to-[#101010] data-[theme=dark]:text-[#cecece] data-[theme=system]:dark:scheme-dark data-[theme=system]:dark:from-[#191919] data-[theme=system]:dark:to-[#101010] data-[theme=system]:dark:text-[#cecece] max-[600px]:pt-6 **:focus-visible:outline-2 **:focus-visible:outline-offset-[5px] **:focus-visible:outline-[#898989]"
             data-theme="system"
+            // The inline script below may swap the theme before React hydrates; keep the DOM's value.
+            suppressHydrationWarning
         >
+            {/* Apply the saved theme before first paint, so there's no flash of the wrong one. */}
+            <InlineScript
+                html={`(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.currentScript.parentElement.setAttribute("data-theme",t)}catch(e){}})()`}
+            />
             <Header />
 
             <section
@@ -119,7 +127,7 @@ export default async function Home() {
                 <section aria-labelledby="projects-heading" className="mt-48 max-w-129 mx-auto max-[600px]:mt-32">
                     <h2
                         id="projects-heading"
-                        className="mb-10 text-center text-balance text-[44px] leading-12 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:mb-8 max-[600px]:text-[32px] max-[600px]:leading-9.5 max-[600px]:tracking-[-0.6px]"
+                        className="mb-10 text-center text-balance text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:mb-8 max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
                     >
                         Apps I’ve shipped, and a few on the way.
                     </h2>
@@ -208,7 +216,7 @@ export default async function Home() {
             >
                 <h2
                     id="contact-cta-heading"
-                    className="mx-auto max-w-120 text-[44px] leading-12 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-9.5 max-[600px]:tracking-[-0.6px]"
+                    className="mx-auto max-w-120 text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
                 >
                     {content.contactHeading ||
                         "I enjoy building new things and improving what already exists."}
@@ -238,6 +246,12 @@ export default async function Home() {
                                 sticker: "/images/stickers/email.svg",
                                 tilt: -5,
                             },
+                            {
+                                label: "Download CV",
+                                url: "/Klaudjo_Shkurta_Resume.pdf",
+                                sticker: "/images/stickers/cv.svg",
+                                tilt: 9,
+                            },
                         ] as const
                     ).map(
                         ({ label, url, sticker, tilt }) =>
@@ -245,6 +259,7 @@ export default async function Home() {
                                 <a
                                     key={label}
                                     href={url}
+                                    download={url.endsWith(".pdf") || undefined}
                                     aria-label={label}
                                     title={label}
                                     className="group/profile rounded-full"
