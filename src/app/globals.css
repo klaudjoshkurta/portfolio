@@ -8,7 +8,7 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
+    --font-sans: var(--font-google-sans);
     --font-mono: var(--font-geist-mono);
 }
 
@@ -17,6 +17,19 @@
         --background: #0a0a0a;
         --foreground: #ededed;
     }
+}
+
+/* Sticker placement: the tilt and hover motion. The sticker artwork itself (outline, shadow) is part of each uploaded image. */
+@utility sticker {
+    rotate: var(--tilt, -8deg);
+    transition: rotate 300ms ease, scale 300ms ease;
+}
+
+/* Theme switch: the toggle animates a circular clip on the new view itself, so turn off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 body {

@@ -6,12 +6,9 @@ export default config({
         home: singleton({
             label: "Home",
             path: "src/content/home",
-            format: { contentField: "biography" },
             schema: {
                 name: fields.text({ label: "Name", validation: { isRequired: true } }),
                 headline: fields.text({ label: "Headline", validation: { isRequired: true } }),
-                greeting: fields.text({ label: "Greeting" }),
-                biography: fields.markdoc({ label: "Biography" }),
                 contactHeading: fields.text({ label: "Contact heading" }),
                 githubUrl: fields.url({ label: "GitHub URL" }),
                 linkedinUrl: fields.url({ label: "LinkedIn URL" }),
@@ -28,19 +25,28 @@ export default config({
             schema: {
                 title: fields.slug({ name: { label: "Title", validation: { isRequired: true } } }),
                 url: fields.url({ label: "Project URL" }),
-                summary: fields.markdoc({ label: "Summary" }),
-            },
-        }),
-        experience: collection({
-            label: "Experience",
-            slugField: "company",
-            path: "src/content/experience/*",
-            format: { contentField: "summary" },
-            columns: ["company", "role", "dates"],
-            schema: {
-                company: fields.slug({ name: { label: "Company", validation: { isRequired: true } } }),
-                role: fields.text({ label: "Role", validation: { isRequired: true } }),
-                dates: fields.text({ label: "Dates", description: "For example: Jun 2019 - Oct 2026, or Apr 2025 - Present.", validation: { isRequired: true } }),
+                icon: fields.image({
+                    label: "Icon",
+                    description: "Sticker artwork shown in the project grid, with its outline and shadow already in the image. Use a PNG or SVG with a transparent background. Leave empty to show the first letter of the title.",
+                    directory: "public/images/projects",
+                    publicPath: "/images/projects/",
+                }),
+                linkLabel: fields.text({
+                    label: "Button label",
+                    description: "Text of the button in the project's bottom sheet that opens the URL, such as \"Join closed beta\". Leave empty for \"Open <title>\".",
+                }),
+                wordmark: fields.image({
+                    label: "Wordmark",
+                    description: "Optional logo with the app's name, shown at the top of the project's bottom sheet in place of the icon and title. Use a PNG or SVG with a transparent background, drawn for a light background.",
+                    directory: "public/images/projects",
+                    publicPath: "/images/projects/",
+                }),
+                wordmarkDark: fields.image({
+                    label: "Wordmark (dark mode)",
+                    description: "Optional version of the wordmark for dark mode, with light lettering. Leave empty to use the wordmark as it is.",
+                    directory: "public/images/projects",
+                    publicPath: "/images/projects/",
+                }),
                 summary: fields.markdoc({ label: "Summary" }),
             },
         }),

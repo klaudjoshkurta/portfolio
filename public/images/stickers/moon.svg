@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.5 27 28.5" fill="none">
+  <defs>
+    <filter id="lift" filterUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="34" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0.2" stdDeviation="0.18" flood-color="#000" flood-opacity="0.22" result="edge" />
+      <feDropShadow in="edge" dx="0" dy="1" stdDeviation="0.9" flood-color="#000" flood-opacity="0.18" />
+    </filter>
+    <path id="moon" d="M20.5 13.4A8.6 8.6 0 1 1 10.6 3.5A6.7 6.7 0 0 0 20.5 13.4Z" stroke-linejoin="round" />
+  </defs>
+  <!-- White die-cut backing: the same crescent with a thick white edge. -->
+  <use href="#moon" fill="#fff" stroke="#fff" stroke-width="4.8" filter="url(#lift)" />
+  <use href="#moon" fill="#7c8cf8" />
+  <!-- Two small stars on the moon's face. -->
+  <path fill="#fff" d="M9.2 13.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" />
+  <circle cx="12.6" cy="17.4" r="0.7" fill="#fff" />
+</svg>
