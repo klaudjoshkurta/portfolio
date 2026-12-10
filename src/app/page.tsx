@@ -234,7 +234,7 @@ export default async function Home() {
                             },
                             {
                                 label: "Download CV",
-                                url: "/Klaudjo_Shkurta_Resume.pdf",
+                                url: "/Klaudjo_Shkurta_Android_Resume.pdf",
                                 sticker: "/images/stickers/cv.svg",
                                 tilt: 9,
                             },
