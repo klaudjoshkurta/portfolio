@@ -1,0 +1,73 @@
+---
+title: Starting over as an Android engineer
+date: 2026-12-15
+excerpt: After seven years in frontend, I'm moving to native Android. Here's what carries over, what doesn't, and how I'm learning by building Hopwise.
+cover: /images/posts/starting-over-as-an-android-engineer/cover.png
+coverAlt: Hopwise showing upcoming X95 bus arrivals at Syntagma on an Android home screen.
+---
+In October 2026, the company I'd worked at for more than seven years cut its whole department, and my role went with it. Nobody plans for that. But it did force a question I'd been putting off for a while: what do I actually want to build next?
+
+The answer was native Android. This is why I'm starting over, what carries over from frontend and what doesn't, and how I'm going about it.
+
+## Where I'm coming from
+
+I'm a self-taught developer. I'm from Albania, I live in Athens, and I don't have a degree. Everything I know about software I learned by building things.
+
+From June 2019 to October 2026 I worked at Takt Tours. For most of that time I was the only frontend developer, and I rebuilt the company's travel booking platform from scratch with Vue and TypeScript, including a shared component library used across its products. On the side, as a freelancer, I built the first version of Flatpulse, a roommate-matching platform, with Next.js and Supabase.
+
+So I'm not new to shipping software. I'm new to shipping it on Android.
+
+## Why Android
+
+I've always used Android, and for about three years I've been learning native development on my own time. In 2023 I finished a 3-month, 400-hour Android bootcamp focused on Kotlin and Jetpack Compose, and I published my first app on Google Play, a simple note-taking app.
+
+Then I took it down. Honestly, it was a bit overwhelming. I was still torn between pursuing Android and staying in web, where I already had years of experience and a steady job. So I stayed in web, and Android went back to being something I did on the side.
+
+Compose is what kept pulling me back. Building UI out of small, reusable components that react to state is how I'd worked on the web for years. The first time I wrote a composable, it felt familiar in a way the old XML views never did.
+
+Losing my job didn't create this interest. It just ended the dilemma.
+
+## Why I call it "starting over"
+
+Seven years of frontend doesn't make me a senior Android developer, and I don't want to pretend it does. That's why I'm looking at junior and mid-level roles. I'd rather start lower on a platform I want to go deep on than stay comfortable on one I'm drifting away from.
+
+What carries over:
+
+- Thinking in components and state
+- Integrating REST APIs and handling loading, error and empty states
+- Git, code review, CI/CD and working in a team
+- Shipping to real users and caring about the details they notice
+
+What's new to me:
+
+- The Android lifecycle and what happens to your app when the system decides it needs the memory back
+- Background work rules, and why WorkManager exists
+- Gradle, which is a world of its own
+- The Google Play release process, from internal testing to closed testing and beyond
+- Home screen widgets with Glance, which look like Compose but don't behave exactly like it
+
+Some days the old experience makes things faster. Other days it makes me confidently wrong. Both are part of it.
+
+## Learning by building
+
+The best way I know to learn a platform is to build something I actually use. For me that's Hopwise, an app that shows live bus and trolley arrivals for every stop in Athens, using data from the OASA Telematics API. It's built with Kotlin and Compose, MVVM with a domain layer, Hilt, Retrofit, Room, DataStore, WorkManager, MapLibre for the map, a Glance home screen widget, and GitHub Actions for CI. It's now in closed beta on Google Play.
+
+Alongside it I'm working on two smaller projects. Micro Interaction is an open-source collection of micro-interactions built with Jetpack Compose and Material 3 Expressive. Wintertide is a cosy Android advent calendar.
+
+In December I also went to my first GDG event, DevFest Athens, and won first place in the Vibe Coding Challenge. I didn't go expecting that. Mostly it showed me how much I'd been missing by learning alone, and that the local community is a big part of getting better.
+
+## Where I'm headed
+
+The short-term goal is simple: work professionally as an Android developer. Longer term, I want to keep building my own apps, share what I learn along the way, and give back to the Android community that's already helped me so much.
+
+I'll be writing about the parts that are hard for someone coming from the web, the mistakes included.
+
+## If you're thinking about starting over too
+
+A few things that have helped me so far:
+
+1. **Build one real project, not ten tutorials.** A real app makes you deal with things tutorials skip, like edge cases, releases and users.
+2. **Be honest about your level.** Your past experience counts, but it doesn't replace experience on the new platform. Saying that out loud takes the pressure off.
+3. **Find your local community early.** I waited too long to go to my first GDG event.
+
+If you're hiring Android developers in Athens or remotely in the EU, or you've made a similar switch yourself, I'd love to [hear from you](mailto:shkurtaklaudjo@gmail.com).

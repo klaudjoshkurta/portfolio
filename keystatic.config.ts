@@ -17,6 +17,24 @@ export default config({
         }),
     },
     collections: {
+        posts: collection({
+            label: "Blog posts",
+            slugField: "title",
+            path: "src/content/posts/*",
+            format: { contentField: "body" },
+            schema: {
+                title: fields.slug({ name: { label: "Title", validation: { isRequired: true } } }),
+                date: fields.date({ label: "Published", validation: { isRequired: true } }),
+                excerpt: fields.text({ label: "Excerpt", multiline: true }),
+                cover: fields.image({
+                    label: "Cover",
+                    directory: "public/images/posts",
+                    publicPath: "/images/posts/",
+                }),
+                coverAlt: fields.text({ label: "Cover description" }),
+                body: fields.markdoc({ label: "Post" }),
+            },
+        }),
         projects: collection({
             label: "Projects",
             slugField: "title",

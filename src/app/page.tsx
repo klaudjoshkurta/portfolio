@@ -1,12 +1,12 @@
+import Link from "next/link";
+import PostList from "@/components/post-list";
 import React from "react";
 import type { Metadata } from "next";
 import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import config from "../../keystatic.config";
-import Header from "@/components/header";
-import { InlineScript } from "@/components/inline-script";
+import PageShell from "@/components/header";
 import ProjectSheet from "@/components/project-sheet";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
 import {
     RiAndroidLine,
     RiGooglePlayLine,
@@ -85,17 +85,7 @@ export default async function Home() {
     );
 
     return (
-        <main
-            className="group min-h-screen bg-linear-to-b from-[#f8f8f8] to-[#ededed] to-65% px-6 pt-9.75 pb-24 max-[600px]:pb-16 text-[#303030] data-[theme=dark]:scheme-dark data-[theme=dark]:from-[#191919] data-[theme=dark]:to-[#101010] data-[theme=dark]:text-[#cecece] data-[theme=system]:dark:scheme-dark data-[theme=system]:dark:from-[#191919] data-[theme=system]:dark:to-[#101010] data-[theme=system]:dark:text-[#cecece] max-[600px]:pt-6 **:focus-visible:outline-2 **:focus-visible:outline-offset-[5px] **:focus-visible:outline-[#898989]"
-            data-theme="system"
-            // The inline script below may swap the theme before React hydrates; keep the DOM's value.
-            suppressHydrationWarning
-        >
-            {/* Apply the saved theme before first paint, so there's no flash of the wrong one. */}
-            <InlineScript
-                html={`(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.currentScript.parentElement.setAttribute("data-theme",t)}catch(e){}})()`}
-            />
-            <Header />
+        <PageShell>
 
             <section
                 className="mx-auto mt-56.25 text-center max-[600px]:mt-28.75 text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4]"
@@ -129,7 +119,7 @@ export default async function Home() {
                         id="projects-heading"
                         className="mb-10 text-center text-balance text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:mb-8 max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
                     >
-                        Apps I’ve shipped, and a few on the way.
+                        What I have build so far.
                     </h2>
                     <ul className="grid grid-cols-3 gap-x-2 gap-y-4 max-[600px]:grid-cols-2">
                         {Array.from({ length: PROJECT_SLOTS }, (_, index) => {
@@ -195,6 +185,16 @@ export default async function Home() {
                     </ul>
                 </section>
             )}
+
+            <section id="blog" aria-labelledby="blog-heading" className="mx-auto mt-48 max-w-175 text-center max-[600px]:mt-32">
+                <h2 id="blog-heading" className="text-[44px] font-medium tracking-tight max-[600px]:text-[32px]">
+                    Blog
+                </h2>
+                <PostList preview />
+                <Link href="/blog" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-medium shadow-sm transition-shadow hover:shadow-md group-data-[theme=dark]:bg-white/8 group-data-[theme=system]:dark:bg-white/8">
+                    All posts <span aria-hidden="true">→</span>
+                </Link>
+            </section>
 
             <section
                 aria-labelledby="contact-cta-heading"
@@ -262,6 +262,6 @@ export default async function Home() {
                     )}
                 </nav>
             </section>
-        </main>
+        </PageShell>
     );
 }
