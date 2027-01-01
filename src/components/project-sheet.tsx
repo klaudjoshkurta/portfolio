@@ -20,6 +20,9 @@ type Props = {
     url?: string | null;
     /** Text of the button that opens `url`; defaults to "Open <title>". */
     linkLabel?: string | null;
+    secondaryUrl?: string | null;
+    /** Text of the button that opens `secondaryUrl`. */
+    secondaryLinkLabel?: string | null;
     icon?: string | null;
     /** Logo with the app's name; replaces the icon and visible title at the top of the sheet. */
     wordmark?: string | null;
@@ -36,7 +39,7 @@ type Props = {
  * Material 3's: it slides up over a scrim, has a drag handle, and is dismissed
  * by dragging it down, tapping the scrim, pressing Escape or the close button.
  */
-export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wordmarkDark, headingClassName, children }: Props) {
+export default function ProjectSheet({ title, url, linkLabel, secondaryUrl, secondaryLinkLabel, icon, wordmark, wordmarkDark, headingClassName, children }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const scrimRef = useRef<HTMLDivElement>(null);
@@ -226,6 +229,15 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
                                 <p className="inline-flex h-12 items-center justify-center rounded-full bg-black/5 px-6 text-sm font-medium text-[#5e5e5e] group-data-[theme=dark]:bg-white/8 group-data-[theme=dark]:text-[#a0a0a0] group-data-[theme=system]:dark:bg-white/8 group-data-[theme=system]:dark:text-[#a0a0a0]">
                                     Coming soon to Google Play
                                 </p>
+                            )}
+                            {secondaryUrl && (
+                                <a
+                                    href={secondaryUrl}
+                                    className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-black/5 px-6 text-sm font-medium text-[#1b1b1b] group-data-[theme=dark]:bg-white/8 group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:bg-white/8 group-data-[theme=system]:dark:text-[#e4e4e4]"
+                                >
+                                    {secondaryLinkLabel || `Open ${title}`}
+                                    <RiArrowRightUpLine size={16} aria-hidden="true" />
+                                </a>
                             )}
                             <button
                                 type="button"

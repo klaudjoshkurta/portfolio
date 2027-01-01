@@ -7,11 +7,6 @@ import Header from "@/components/header";
 import { InlineScript } from "@/components/inline-script";
 import ProjectSheet from "@/components/project-sheet";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
-import {
-    RiAndroidLine,
-    RiGooglePlayLine,
-    RiMagicLine,
-} from "@remixicon/react";
 
 const reader = createReader(process.cwd(), config);
 
@@ -19,7 +14,7 @@ const PROJECT_SLOTS = 6;
 
 // Hand-placed feel for the sticker sheet: each slot gets its own tilt, vertical nudge and size (% of the slot).
 const STICKER_LAYOUT = [
-    { tilt: -9, offset: 0, size: 64 },
+    { tilt: -9, offset: 0, size: 78 },
     { tilt: 7, offset: 18, size: 56 },
     { tilt: -4, offset: -6, size: 68 },
     { tilt: 10, offset: 12, size: 58 },
@@ -27,8 +22,9 @@ const STICKER_LAYOUT = [
     { tilt: 5, offset: 16, size: 60 },
 ];
 
-const title = "Klaudjo Shkurta | Native Android Developer";
-const description = "Klaudjo Shkurta is a software engineer in Athens building native Android apps with Kotlin, Jetpack Compose, Coroutines, Room, and Hilt.";
+const title = "Klaudjo Shkurta | Android Developer";
+const description =
+    "Klaudjo Shkurta is an Android developer in Athens building native apps with Kotlin and Jetpack Compose. Hopwise is live on Google Play.";
 
 export const metadata: Metadata = {
     title,
@@ -45,44 +41,51 @@ export const metadata: Metadata = {
         card: "summary",
         title,
         description,
+        creator: "@ShkurtaKlaudjo",
     },
 };
 
-function HeroPill({
-    icon: Icon,
-    color,
-    children,
-}: {
-    icon: React.ElementType;
-    color: string;
-    children: React.ReactNode;
-}) {
+function SkillList({ skills }: { skills: readonly string[] }) {
     return (
-        <span className="mx-0.5 inline-flex items-center gap-2.5 rounded-full bg-white py-0.5 pr-[0.35em] pl-[0.2em] align-middle leading-[1.3] whitespace-nowrap text-[#111] group-data-[theme=dark]:bg-white/6 group-data-[theme=dark]:text-[#f2f2f2] group-data-[theme=system]:dark:bg-white/6 group-data-[theme=system]:dark:text-[#f2f2f2] max-[600px]:gap-1.5">
-            <span
-                className="inline-flex size-[0.95em] shrink-0 items-center justify-center rounded-full text-[#111] [&>svg]:size-[0.62em]"
-                style={{ backgroundColor: color }}
-            >
-                <Icon aria-hidden="true" />
-            </span>
-            {children}
-        </span>
+        <ul className="mt-5 flex flex-wrap justify-center gap-2">
+            {skills.map((skill) => (
+                <li
+                    key={skill}
+                    className="rounded-full bg-white px-3.5 py-1.5 text-sm leading-5 text-[#1b1b1b] group-data-[theme=dark]:bg-white/6 group-data-[theme=dark]:text-[#f2f2f2] group-data-[theme=system]:dark:bg-white/6 group-data-[theme=system]:dark:text-[#f2f2f2]"
+                >
+                    {skill}
+                </li>
+            ))}
+        </ul>
     );
 }
 
 export default async function Home() {
-    const [content, projectEntries] = await Promise.all([
+    const [content, projectEntries, experienceEntries] = await Promise.all([
         reader.singletons.home.readOrThrow(),
         reader.collections.projects.all(),
+        reader.collections.experience.all(),
     ]);
 
-    const projects = await Promise.all(
-        projectEntries.map(async ({ slug, entry }) => ({
-            slug,
-            ...entry,
-            summary: (await entry.summary()).node,
-        })),
-    );
+    const projects = (
+        await Promise.all(
+            projectEntries.map(async ({ slug, entry }) => ({
+                slug,
+                ...entry,
+                summary: (await entry.summary()).node,
+            })),
+        )
+    ).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+    const experiences = (
+        await Promise.all(
+            experienceEntries.map(async ({ slug, entry }) => ({
+                slug,
+                ...entry,
+                summary: (await entry.summary()).node,
+            })),
+        )
+    ).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
     return (
         <main
@@ -106,21 +109,22 @@ export default async function Home() {
                     id="headline"
                     className="mx-auto max-w-160 text-[44px] leading-[1.75] font-medium tracking-[-0.9px] text-[#7a7a7a] group-data-[theme=dark]:text-[#8a8a8a] group-data-[theme=system]:dark:text-[#8a8a8a] max-[600px]:max-w-90 max-[600px]:text-[28px] max-[600px]:tracking-[-0.5px]"
                 >
-                    I build <HeroPill icon={RiAndroidLine} color="#f5f163">Android</HeroPill>{" "}
-                    apps, craft <HeroPill icon={RiMagicLine} color="#ec6cf2">Compose</HeroPill>{" "}
-                    UIs and ship them to{" "}
-                    <HeroPill icon={RiGooglePlayLine} color="#f26a3d">Google Play</HeroPill>
+                    {content.headline}
                 </h1>
             </section>
 
             <section
                 aria-label="About"
-                className="mx-auto mt-48 max-w-160 text-center text-balance text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:mt-32 max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
+                className="mx-auto mt-48 max-w-160 text-center text-balance max-[600px]:mt-32"
             >
-                <p>
-                    After 7+ years building for the web, I bring the same care for
-                    design systems, accessibility and speed to Android.
+                <p className="text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]">
+                    {content.about}
                 </p>
+                {content.aboutDetail && (
+                    <p className="mx-auto mt-8 max-w-129 text-lg leading-7 text-[#5e5e5e] group-data-[theme=dark]:text-[#a0a0a0] group-data-[theme=system]:dark:text-[#a0a0a0] max-[600px]:text-base max-[600px]:leading-6.5">
+                        {content.aboutDetail}
+                    </p>
+                )}
             </section>
 
             {projects.length > 0 && (
@@ -129,7 +133,7 @@ export default async function Home() {
                         id="projects-heading"
                         className="mb-10 text-center text-balance text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:mb-8 max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
                     >
-                        Apps I’ve shipped, and a few on the way.
+                        {content.projectsHeading || "Apps I’ve shipped, and a few on the way."}
                     </h2>
                     <ul className="grid grid-cols-3 gap-x-2 gap-y-4 max-[600px]:grid-cols-2">
                         {Array.from({ length: PROJECT_SLOTS }, (_, index) => {
@@ -160,7 +164,18 @@ export default async function Home() {
                                 );
                             }
 
-                            const { slug, title, url, linkLabel, icon, wordmark, wordmarkDark, summary } = project;
+                            const {
+                                slug,
+                                title,
+                                url,
+                                linkLabel,
+                                secondaryUrl,
+                                secondaryLinkLabel,
+                                icon,
+                                wordmark,
+                                wordmarkDark,
+                                summary,
+                            } = project;
 
                             return (
                                 <li key={slug} style={slotStyle}>
@@ -180,7 +195,7 @@ export default async function Home() {
                                                 {title.charAt(0)}
                                             </span>
                                         )}
-                                        <ProjectSheet headingClassName="absolute bottom-0 translate-y-1 text-xs font-medium opacity-0 transition duration-200 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100" title={title} url={url} linkLabel={linkLabel} icon={icon} wordmark={wordmark} wordmarkDark={wordmarkDark}>
+                                        <ProjectSheet headingClassName="absolute bottom-0 translate-y-1 text-xs font-medium opacity-0 transition duration-200 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100" title={title} url={url} linkLabel={linkLabel} secondaryUrl={secondaryUrl} secondaryLinkLabel={secondaryLinkLabel} icon={icon} wordmark={wordmark} wordmarkDark={wordmarkDark}>
                                             {summary.children.length > 0
                                                 ? Markdoc.renderers.react(
                                                       Markdoc.transform(summary.children),
@@ -193,6 +208,74 @@ export default async function Home() {
                             );
                         })}
                     </ul>
+                    {content.recognition && (
+                        <p className="mt-12 text-center text-lg leading-7 text-[#5e5e5e] group-data-[theme=dark]:text-[#a0a0a0] group-data-[theme=system]:dark:text-[#a0a0a0] max-[600px]:text-base max-[600px]:leading-6.5">
+                            {content.recognition}
+                        </p>
+                    )}
+                </section>
+            )}
+
+            {(content.androidSkills.length > 0 || content.webSkills.length > 0) && (
+                <section
+                    aria-labelledby="skills-heading"
+                    className="mx-auto mt-48 max-w-160 text-center max-[600px]:mt-32"
+                >
+                    <h2
+                        id="skills-heading"
+                        className="text-balance text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
+                    >
+                        Skills
+                    </h2>
+                    {content.androidSkills.length > 0 && (
+                        <div className="mt-10">
+                            <h3 className="text-sm font-medium tracking-wide text-[#898989] uppercase group-data-[theme=dark]:text-[#808080] group-data-[theme=system]:dark:text-[#808080]">
+                                Android
+                            </h3>
+                            <SkillList skills={content.androidSkills} />
+                        </div>
+                    )}
+                    {content.webSkills.length > 0 && (
+                        <div className="mt-10">
+                            <h3 className="text-sm font-medium tracking-wide text-[#898989] uppercase group-data-[theme=dark]:text-[#808080] group-data-[theme=system]:dark:text-[#808080]">
+                                Also
+                            </h3>
+                            <SkillList skills={content.webSkills} />
+                        </div>
+                    )}
+                </section>
+            )}
+
+            {experiences.length > 0 && (
+                <section
+                    aria-labelledby="experience-heading"
+                    className="mx-auto mt-48 max-w-160 max-[600px]:mt-32"
+                >
+                    <h2
+                        id="experience-heading"
+                        className="text-center text-balance text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
+                    >
+                        Experience
+                    </h2>
+                    <div className="mt-12 space-y-12">
+                        {experiences.map((entry) => (
+                            <article key={entry.slug}>
+                                <h3 className="text-2xl font-medium tracking-[-0.4px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4]">
+                                    {entry.company}
+                                </h3>
+                                <p className="mt-1 text-sm leading-6 text-[#898989] group-data-[theme=dark]:text-[#808080] group-data-[theme=system]:dark:text-[#808080]">
+                                    {entry.role} · {entry.dates}
+                                    {entry.location ? ` · ${entry.location}` : ""}
+                                </p>
+                                <div className="mt-4 text-[15px] leading-6 text-[#5e5e5e] group-data-[theme=dark]:text-[#a0a0a0] group-data-[theme=system]:dark:text-[#a0a0a0] [&_li+li]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
+                                    {Markdoc.renderers.react(
+                                        Markdoc.transform(entry.summary.children),
+                                        React,
+                                    )}
+                                </div>
+                            </article>
+                        ))}
+                    </div>
                 </section>
             )}
 
@@ -211,7 +294,7 @@ export default async function Home() {
                     Say hello, whether you have a project in mind or just
                     want to connect.
                 </p>
-                <nav aria-label="Contact" className="mt-8 flex justify-center gap-5">
+                <nav aria-label="Contact" className="mt-8 flex flex-wrap justify-center gap-5">
                     {(
                         [
                             {
@@ -225,6 +308,12 @@ export default async function Home() {
                                 url: content.linkedinUrl,
                                 sticker: "/images/stickers/linkedin.svg",
                                 tilt: 8,
+                            },
+                            {
+                                label: "X",
+                                url: content.xUrl,
+                                sticker: "/images/stickers/x.svg",
+                                tilt: -6,
                             },
                             {
                                 label: "Email",

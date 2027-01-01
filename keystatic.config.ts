@@ -9,10 +9,23 @@ export default config({
             schema: {
                 name: fields.text({ label: "Name", validation: { isRequired: true } }),
                 headline: fields.text({ label: "Headline", validation: { isRequired: true } }),
+                about: fields.text({ label: "About", multiline: true }),
+                aboutDetail: fields.text({ label: "About detail", multiline: true }),
+                projectsHeading: fields.text({ label: "Projects heading" }),
+                recognition: fields.text({ label: "Recognition", multiline: true }),
                 contactHeading: fields.text({ label: "Contact heading" }),
                 githubUrl: fields.url({ label: "GitHub URL" }),
                 linkedinUrl: fields.url({ label: "LinkedIn URL" }),
+                xUrl: fields.url({ label: "X URL" }),
                 emailUrl: fields.url({ label: "Email URL", description: "Use mailto:you@example.com." }),
+                androidSkills: fields.array(fields.text({ label: "Skill" }), {
+                    label: "Android skills",
+                    itemLabel: (props) => props.value,
+                }),
+                webSkills: fields.array(fields.text({ label: "Skill" }), {
+                    label: "Web skills",
+                    itemLabel: (props) => props.value,
+                }),
             },
         }),
     },
@@ -24,6 +37,11 @@ export default config({
             format: { contentField: "summary" },
             schema: {
                 title: fields.slug({ name: { label: "Title", validation: { isRequired: true } } }),
+                order: fields.integer({
+                    label: "Order",
+                    description: "Lower numbers appear first. Hopwise should stay first.",
+                    defaultValue: 99,
+                }),
                 url: fields.url({ label: "Project URL" }),
                 icon: fields.image({
                     label: "Icon",
@@ -33,7 +51,12 @@ export default config({
                 }),
                 linkLabel: fields.text({
                     label: "Button label",
-                    description: "Text of the button in the project's bottom sheet that opens the URL, such as \"Join closed beta\". Leave empty for \"Open <title>\".",
+                    description: "Text of the button in the project's bottom sheet that opens the URL, such as \"Visit Hopwise\". Leave empty for \"Open <title>\".",
+                }),
+                secondaryUrl: fields.url({ label: "Secondary URL" }),
+                secondaryLinkLabel: fields.text({
+                    label: "Secondary button label",
+                    description: "Text of the second button, such as \"Get it on Google Play\".",
                 }),
                 wordmark: fields.image({
                     label: "Wordmark",
@@ -46,6 +69,24 @@ export default config({
                     description: "Optional version of the wordmark for dark mode, with light lettering. Leave empty to use the wordmark as it is.",
                     directory: "public/images/projects",
                     publicPath: "/images/projects/",
+                }),
+                summary: fields.markdoc({ label: "Summary" }),
+            },
+        }),
+        experience: collection({
+            label: "Experience",
+            slugField: "company",
+            path: "src/content/experience/*",
+            format: { contentField: "summary" },
+            schema: {
+                company: fields.slug({ name: { label: "Company", validation: { isRequired: true } } }),
+                role: fields.text({ label: "Role", validation: { isRequired: true } }),
+                dates: fields.text({ label: "Dates", validation: { isRequired: true } }),
+                location: fields.text({ label: "Location" }),
+                order: fields.integer({
+                    label: "Order",
+                    description: "Lower numbers appear first.",
+                    defaultValue: 99,
                 }),
                 summary: fields.markdoc({ label: "Summary" }),
             },

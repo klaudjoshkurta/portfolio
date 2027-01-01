@@ -14,7 +14,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://klaudjoshkurta.com"),
-    title: "Klaudjo Shkurta",
+    title: "Klaudjo Shkurta | Android Developer",
+    description:
+        "Klaudjo Shkurta is an Android developer in Athens building native apps with Kotlin and Jetpack Compose. Hopwise is live on Google Play.",
     authors: [{ name: "Klaudjo Shkurta" }],
 };
 

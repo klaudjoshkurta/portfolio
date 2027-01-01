@@ -1,6 +1,37 @@
 name: Klaudjo Shkurta
-headline: Native Android developer
+headline: Android Developer
+about: Self-taught Android developer in Athens, building native apps with Kotlin and Jetpack Compose.
+aboutDetail: I spent 7+ years as a frontend engineer, and that software engineering experience still carries over. I'm a Vellum Certified Android Applications Developer (Jan 2023).
+projectsHeading: Android work, starting with Hopwise.
+recognition: 1st place in the DevFest Athens 2026 Vibe Coding Challenge with Parcel & Pine.
 contactHeading: I enjoy building new things and improving what already exists.
 githubUrl: https://github.com/klaudjoshkurta
 linkedinUrl: https://linkedin.com/in/klaudjo-shkurta
+xUrl: https://x.com/ShkurtaKlaudjo
 emailUrl: mailto:shkurtaklaudjo@gmail.com
+androidSkills:
+  - Kotlin
+  - Java
+  - Jetpack Compose
+  - XML / Views
+  - Android SDK
+  - Material 3
+  - Navigation 3
+  - ViewModel
+  - MVVM
+  - Clean Architecture
+  - Coroutines & Flow
+  - Hilt
+  - Room
+  - DataStore
+  - WorkManager
+  - Retrofit
+  - MapLibre
+  - Geofencing
+  - Firebase
+  - Glance Widgets
+  - Roborazzi
+webSkills:
+  - TypeScript
+  - Vue.js
+  - Next.js
