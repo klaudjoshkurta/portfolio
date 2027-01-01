@@ -1,4 +1,12 @@
 import React from "react";
+import {
+    RiAndroidFill,
+    RiArrowRightUpLine,
+    RiCodeSSlashLine,
+    RiDownloadLine,
+    RiShieldCheckLine,
+    RiStackLine,
+} from "@remixicon/react";
 import type { Metadata } from "next";
 import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
@@ -10,6 +18,33 @@ import AppCarousel from "@/components/app-carousel";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 const reader = createReader(process.cwd(), config);
+
+const skillGroups = [
+    {
+        name: "Android",
+        icon: RiAndroidFill,
+        color: "from-[#defaaa] to-[#89e3bc] text-[#114936]",
+        skills: ["Kotlin", "Jetpack Compose", "Coroutines", "Flow"],
+    },
+    {
+        name: "Architecture & data",
+        icon: RiStackLine,
+        color: "from-[#d8f2ff] to-[#92c3ff] text-[#153a68]",
+        skills: ["MVVM", "Clean Architecture", "Hilt", "Room", "Retrofit"],
+    },
+    {
+        name: "Testing & CI",
+        icon: RiShieldCheckLine,
+        color: "from-[#ffe5c7] to-[#ffa88c] text-[#682c20]",
+        skills: ["JUnit", "Compose UI tests", "GitHub Actions"],
+    },
+    {
+        name: "Web",
+        icon: RiCodeSSlashLine,
+        color: "from-[#ebe2ff] to-[#b8a2fa] text-[#39256c]",
+        skills: ["TypeScript", "Vue", "React", "Next.js", "Supabase"],
+    },
+];
 
 const title = "Klaudjo Shkurta | Native Android Developer";
 const description = "Klaudjo Shkurta is a software engineer in Athens building native Android apps with Kotlin, Jetpack Compose, Coroutines, Room, and Hilt.";
@@ -106,22 +141,52 @@ export default async function Home() {
                 </AppCarousel>
             )}
 
+            <section aria-labelledby="skills-heading" className="mx-auto mt-28 max-w-7xl md:mt-44">
+                <h2
+                    id="skills-heading"
+                    className="mb-10 text-center text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.05em] md:mb-14"
+                >
+                    Skills
+                </h2>
+                <dl className="grid gap-4 md:grid-cols-2 md:gap-5">
+                    {skillGroups.map(({ name, icon: Icon, color, skills }) => (
+                        <div key={name} className={`relative isolate flex min-h-56 flex-col justify-end gap-3 overflow-hidden rounded-4xl bg-linear-to-br p-6 lg:min-h-72 lg:p-9 ${color}`}>
+                            <dt className="text-3xl leading-tight font-medium tracking-[-0.045em] lg:text-4xl">
+                                <span className="absolute -top-5 -right-4 -z-10 grid size-32 rotate-12 place-items-center rounded-full bg-white/25 shadow-[0_0_0_2rem_#ffffff26,0_0_0_4rem_#ffffff1a,0_0_0_6rem_#ffffff12] md:size-36 lg:size-44">
+                                    <Icon className="size-3/5 -translate-x-1 translate-y-2" aria-hidden="true" />
+                                </span>
+                                {name}
+                            </dt>
+                            <dd>
+                                <ul className="flex flex-wrap gap-x-2 gap-y-1 text-base lg:text-lg">
+                                    {skills.map(skill => (
+                                        <li key={skill} className="flex items-center gap-2 not-last:after:size-1 not-last:after:rounded-full not-last:after:bg-current/50">
+                                            {skill}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
             <section
                 aria-labelledby="contact-cta-heading"
-                className="mx-auto mt-48 max-w-175 text-center max-[600px]:mt-32"
+                className="mx-auto mt-28 max-w-7xl text-center md:mt-44"
             >
                 <h2
                     id="contact-cta-heading"
-                    className="mx-auto max-w-120 text-[44px] leading-14 font-medium tracking-[-0.9px] text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4] max-[600px]:text-[32px] max-[600px]:leading-10.5 max-[600px]:tracking-[-0.6px]"
+                    className="mx-auto max-w-[23ch] text-balance text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.05em]"
                 >
                     {content.contactHeading ||
                         "I enjoy building new things and improving what already exists."}
                 </h2>
-                <p className="mt-6 text-sm leading-6 text-[#898989] group-data-[theme=dark]:text-[#808080] group-data-[theme=system]:dark:text-[#808080]">
+                <p className="mx-auto mt-5 max-w-lg text-balance text-base leading-6 opacity-75">
                     Say hello, whether you have a project in mind or just
                     want to connect.
                 </p>
-                <nav aria-label="Contact" className="mt-8 flex justify-center gap-5">
+                <nav aria-label="Contact" className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:grid-cols-4 md:gap-5">
                     {(
                         [
                             {
@@ -129,44 +194,58 @@ export default async function Home() {
                                 url: content.githubUrl,
                                 sticker: "/images/stickers/github.svg",
                                 tilt: -10,
+                                color: "from-[#e6deff] to-[#c3aff8]",
                             },
                             {
                                 label: "LinkedIn",
                                 url: content.linkedinUrl,
                                 sticker: "/images/stickers/linkedin.svg",
                                 tilt: 8,
+                                color: "from-[#d8f2ff] to-[#98ccff]",
                             },
                             {
                                 label: "Email",
                                 url: content.emailUrl,
                                 sticker: "/images/stickers/email.svg",
                                 tilt: -5,
+                                color: "from-[#ffe5c7] to-[#ffae94]",
                             },
                             {
                                 label: "Download CV",
                                 url: "/Klaudjo_Shkurta_Android_Resume.pdf",
                                 sticker: "/images/stickers/cv.svg",
                                 tilt: 9,
+                                color: "from-[#e3f8c3] to-[#ade4c2]",
                             },
                         ] as const
                     ).map(
-                        ({ label, url, sticker, tilt }) =>
+                        ({ label, url, sticker, tilt, color }) =>
                             url && (
                                 <a
                                     key={label}
                                     href={url}
                                     download={url.endsWith(".pdf") || undefined}
-                                    aria-label={label}
-                                    title={label}
-                                    className="group/profile rounded-full"
+                                    className={`group/profile relative isolate flex aspect-4/5 flex-col overflow-hidden rounded-3xl bg-linear-to-b p-3 text-[#191927] sm:aspect-square sm:rounded-4xl sm:p-5 lg:p-6 ${color}`}
                                     style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
                                 >
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                        src={sticker}
-                                        alt=""
-                                        className="sticker size-16 group-hover/profile:scale-110 group-hover/profile:rotate-0 group-focus-visible/profile:scale-110 group-focus-visible/profile:rotate-0 max-[600px]:size-14"
-                                    />
+                                    <span className="m-auto aspect-square w-[55%] rounded-full bg-white/20 shadow-[0_0_0_1.5rem_#ffffff26,0_0_0_3rem_#ffffff1a,0_0_0_4.5rem_#ffffff12]">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={sticker}
+                                            alt=""
+                                            className="sticker size-full object-contain group-hover/profile:scale-110 group-hover/profile:rotate-0 group-focus-visible/profile:scale-110 group-focus-visible/profile:rotate-0 motion-reduce:transition-none"
+                                        />
+                                    </span>
+                                    <span className="relative flex items-center justify-between gap-1 text-left text-sm font-medium tracking-tight sm:text-base lg:text-xl">
+                                        {label}
+                                        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/60 lg:size-9">
+                                            {url.endsWith(".pdf") ? (
+                                                <RiDownloadLine size={18} aria-hidden="true" />
+                                            ) : (
+                                                <RiArrowRightUpLine size={18} aria-hidden="true" />
+                                            )}
+                                        </span>
+                                    </span>
                                 </a>
                             ),
                     )}
