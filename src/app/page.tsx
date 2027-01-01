@@ -75,20 +75,17 @@ export default async function Home() {
                 <AppCarousel>
                         {projects.map(({ slug, title, cover, url, linkLabel, icon, wordmark, wordmarkDark, summary }) => (
                             <li key={slug} className="aspect-3/4 w-[min(76vw,26rem)] shrink-0 snap-start">
-                                <article className="group/card relative flex size-full items-end rounded-4xl bg-slate-700 p-5 text-white lg:p-7">
-                                    <div className="absolute inset-0 overflow-hidden rounded-4xl">
-                                        {(cover || icon) && (
-                                            // eslint-disable-next-line @next/next/no-img-element
-                                            <img
-                                                src={cover || icon || undefined}
-                                                alt=""
-                                                className={cover
-                                                    ? "size-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover/card:scale-105"
-                                                    : "mx-auto h-4/5 w-1/2 object-contain"}
-                                            />
-                                        )}
-                                        <div className="absolute inset-0 bg-linear-to-t from-black/75 to-transparent to-40%" />
-                                    </div>
+                                <article
+                                    className="relative flex size-full items-end rounded-4xl bg-size-[100%_100%,50%_auto] data-[cover=true]:bg-size-[100%_100%,100%_auto] motion-safe:data-[cover=true]:hover:bg-size-[100%_100%,105%_auto] bg-center bg-no-repeat p-5 text-white motion-safe:transition-[background-size] motion-safe:duration-500 lg:p-7"
+                                    style={{
+                                        backgroundImage: [
+                                            "linear-gradient(to top, rgb(0 0 0 / 72%), rgb(0 0 0 / 38%) 16%, rgb(0 0 0 / 10%) 32%, transparent 46%)",
+                                            cover || icon ? `url(${JSON.stringify(cover || icon)})` : "none",
+                                        ].join(", "),
+                                        backgroundColor: cover ? undefined : "#334155",
+                                    }}
+                                    data-cover={cover ? "true" : "false"}
+                                >
                                     <span aria-hidden="true" className="absolute right-5 bottom-5 grid size-9 place-items-center rounded-full bg-white/20 text-2xl lg:right-7 lg:bottom-7">+</span>
                                     <ProjectSheet
                                         headingClassName="relative flex min-h-9 items-center pr-11 text-xl leading-tight font-medium tracking-tight lg:text-2xl"
