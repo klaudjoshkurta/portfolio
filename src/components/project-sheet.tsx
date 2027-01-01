@@ -139,7 +139,7 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
                 onClick={open}
                 aria-haspopup="dialog"
                 aria-label={title}
-                className="absolute inset-0 z-10 cursor-pointer rounded-[28%]"
+                className="absolute inset-0 z-10 cursor-pointer rounded-4xl"
             />
 
             <dialog

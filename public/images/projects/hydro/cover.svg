@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#57e3ef"/><stop offset="1" stop-color="#1646bc"/></linearGradient>
+<rect width="360" height="480" fill="url(#sky)"/>
+<circle cx="180" cy="185" r="138" fill="#affffa55"/>
+<path d="M0 195q90 -65 180 0t180 0v350H0" fill="#0637ae44"/>
+<path d="M0 243q90 -65 180 0t180 0v350H0" fill="#0637ae44"/>
+<path d="M0 291q90 -65 180 0t180 0v350H0" fill="#0637ae44"/>
+<path d="M0 339q90 -65 180 0t180 0v350H0" fill="#0637ae44"/>
+<circle cx="0" cy="28" r="4" fill="#ffffff70"/>
+<circle cx="127" cy="51" r="5" fill="#ffffff70"/>
+<circle cx="254" cy="74" r="6" fill="#ffffff70"/>
+<circle cx="21" cy="97" r="7" fill="#ffffff70"/>
+<circle cx="148" cy="120" r="8" fill="#ffffff70"/>
+<circle cx="275" cy="143" r="9" fill="#ffffff70"/>
+<circle cx="42" cy="166" r="4" fill="#ffffff70"/>
+<circle cx="169" cy="189" r="5" fill="#ffffff70"/>
+<circle cx="296" cy="212" r="6" fill="#ffffff70"/>
+<circle cx="63" cy="235" r="7" fill="#ffffff70"/>
+<circle cx="190" cy="258" r="8" fill="#ffffff70"/>
+<circle cx="317" cy="281" r="9" fill="#ffffff70"/>
+<circle cx="84" cy="304" r="4" fill="#ffffff70"/>
+<circle cx="211" cy="327" r="5" fill="#ffffff70"/>
+<path d="M180 54C148 112 78 165 78 226a102 102 0 0 0 204 0C282 165 212 112 180 54" fill="#163da6"/>
+<path d="M180 43C148 101 78 154 78 215a102 102 0 0 0 204 0C282 154 212 101 180 43" fill="#eaffff"/>
+<path d="M90 208Q128 181 180 206T270 204A91 91 0 1 1 90 208" fill="#24bbfa"/>
+<path d="M101 258Q135 218 188 247T268 233A90 90 0 0 1 101 258" fill="#1878ef"/>
+<path d="M113 172Q123 148 156 112" stroke="#a4eaff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(264 90) scale(1.8)">
+<path d="M0 -16Q1 0 12 0Q1 0 0 16Q-1 0 -12 0Q-1 0 0 -16" fill="white"/>
+</g>
+<g transform="translate(297 126) scale(0.7)">
+<path d="M0 -16Q1 0 12 0Q1 0 0 16Q-1 0 -12 0Q-1 0 0 -16" fill="white"/>
+</g>
+<g transform="translate(58 256) scale(1.2)">
+<path d="M0 -16Q1 0 12 0Q1 0 0 16Q-1 0 -12 0Q-1 0 0 -16" fill="white"/>
+</g>
+</svg>

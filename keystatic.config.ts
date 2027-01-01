@@ -25,6 +25,11 @@ export default config({
             schema: {
                 title: fields.slug({ name: { label: "Title", validation: { isRequired: true } } }),
                 url: fields.url({ label: "Project URL" }),
+                cover: fields.image({
+                    label: "Card illustration",
+                    directory: "public/images/projects",
+                    publicPath: "/images/projects/",
+                }),
                 icon: fields.image({
                     label: "Icon",
                     description: "Sticker artwork shown in the project grid, with its outline and shadow already in the image. Use a PNG or SVG with a transparent background. Leave empty to show the first letter of the title.",

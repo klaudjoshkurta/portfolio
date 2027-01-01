@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffd495"/><stop offset="1" stop-color="#ef7357"/></linearGradient>
+<rect width="360" height="480" fill="url(#sky)"/>
+<g transform="rotate(10 180 190)">
+<path d="M85 58h190v260l-19 -14 -19 14 -19 -14 -19 14 -19 -14 -19 14 -19 -14 -19 14 -19 -14 -19 14Z" fill="#fff7dc"/>
+<rect x="110" y="100" width="70" height="9" fill="#232447" rx="12"/>
+<rect x="237" y="100" width="17" height="9" fill="#232447" rx="12"/>
+<rect x="110" y="126" width="115" height="9" fill="#232447" rx="12"/>
+<rect x="237" y="126" width="17" height="9" fill="#232447" rx="12"/>
+<rect x="110" y="152" width="70" height="9" fill="#232447" rx="12"/>
+<rect x="237" y="152" width="17" height="9" fill="#232447" rx="12"/>
+<rect x="110" y="178" width="115" height="9" fill="#232447" rx="12"/>
+<rect x="237" y="178" width="17" height="9" fill="#232447" rx="12"/>
+<rect x="110" y="220" width="145" height="5" fill="#232447" rx="12"/>
+<rect x="168" y="246" width="86" height="17" fill="#232447" rx="12"/>
+</g>
+<circle cx="92" cy="248" r="58" fill="#be5024"/>
+<circle cx="92" cy="240" r="58" fill="#ffbc42"/>
+<circle cx="92" cy="240" r="45" fill="#ff912e"/>
+<path d="M85 211h14v22h22v14H99v22H85v-22H63v-14h22Z" fill="white"/>
+</svg>
