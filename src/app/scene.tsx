@@ -1,6 +1,6 @@
 "use client";
 
-import {Children, useState, type ReactNode} from "react";
+import {Children, useRef, useState, type ReactNode} from "react";
 
 const names = ["Hopwise", "Hydro", "Micro Interactions", "Gitme"];
 
@@ -21,24 +21,32 @@ function Mark({index}: {index:number}) {
 
 export default function Scene({children}:{children:ReactNode}) {
     const [active,setActive]=useState(0);
+    const track=useRef<HTMLDivElement>(null);
+    function jump(i:number) {
+        const slide=track.current?.children[i];
+        slide?.scrollIntoView({block:"nearest",inline:"center"});
+    }
     return <>
         <section className="scene">
             <h1>I build Android apps for everyday annoyances<em>.</em></h1>
         </section>
-        <section className="work" aria-label="Project index">
-            {Children.toArray(children).map((child,i)=>(
-                <div className="row" key={names[i]}>
-                    <h2><button aria-expanded={active===i} aria-controls={"project-"+i}
-                        onClick={()=>setActive(active===i?-1:i)}>
-                        <small>0{i+1}</small>{names[i]}<span aria-hidden="true">+</span>
-                    </button></h2>
-                    <div className="fold" inert={active!==i} id={"project-"+i}>
-                        <div><div className="inside">
-                            <Mark index={i}/>{child}
-                        </div></div>
+        <section className="work" aria-label="App reel">
+            <div className="reel" ref={track} onScroll={event=>{
+                const el=event.currentTarget;
+                const step=(el.scrollWidth-el.clientWidth)/(names.length-1);
+                if(step) setActive(Math.round(el.scrollLeft/step));
+            }}>
+                {Children.toArray(children).map((child,i)=>(
+                    <div className="slide" key={names[i]}>
+                        <Mark index={i}/>{child}
                     </div>
-                </div>
-            ))}
+                ))}
+            </div>
+            <div className="controls">
+                <small aria-live="polite">0{active+1} / 04 · {names[active]}</small>
+                <button aria-label="Previous app" onClick={()=>jump((active+3)%4)}>←</button>
+                <button aria-label="Next app" onClick={()=>jump((active+1)%4)}>→</button>
+            </div>
         </section>
     </>;
 }
