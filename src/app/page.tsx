@@ -1,5 +1,6 @@
 import React from "react";
-import { RiArrowRightUpLine } from "@remixicon/react";
+import Image from "next/image";
+
 import type { Metadata } from "next";
 import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
@@ -7,7 +8,8 @@ import config from "../../keystatic.config";
 import Header from "@/components/header";
 import { InlineScript } from "@/components/inline-script";
 import ProjectSheet from "@/components/project-sheet";
-import AppCarousel from "@/components/app-carousel";
+import Scene from "./scene";
+import "./story.css";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 const reader = createReader(process.cwd(), config);
@@ -74,7 +76,7 @@ export default async function Home() {
 
     return (
         <main
-            className="group min-h-screen bg-linear-to-b from-[#f8f8f8] to-[#ededed] to-65% px-6 pt-9.75 pb-24 max-[600px]:pb-16 text-[#303030] data-[theme=dark]:scheme-dark data-[theme=dark]:from-[#191919] data-[theme=dark]:to-[#101010] data-[theme=dark]:text-[#cecece] data-[theme=system]:dark:scheme-dark data-[theme=system]:dark:from-[#191919] data-[theme=system]:dark:to-[#101010] data-[theme=system]:dark:text-[#cecece] max-[600px]:pt-6 **:focus-visible:outline-2 **:focus-visible:outline-offset-[5px] **:focus-visible:outline-[#898989]"
+            className="group story"
             data-theme="system"
             // The inline script below may swap the theme before React hydrates; keep the DOM's value.
             suppressHydrationWarning
@@ -83,78 +85,36 @@ export default async function Home() {
             <InlineScript
                 html={`(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.currentScript.parentElement.setAttribute("data-theme",t)}catch(e){}})()`}
             />
-            <Header />
-
-            <section
-                className="mx-auto mt-56.25 text-center max-[600px]:mt-28.75 text-[#1b1b1b] group-data-[theme=dark]:text-[#e4e4e4] group-data-[theme=system]:dark:text-[#e4e4e4]"
-                aria-labelledby="headline"
-            >
-                <h1
-                    id="headline"
-                    className="mx-auto max-w-300 text-balance text-[clamp(2rem,min(13vw,6vw_+_1.75rem),7.5rem)] leading-[1.04] font-medium tracking-[-0.055em]"
-                >
-                    I build android apps for everyday annoyances.
-                </h1>
+            <nav aria-label="Main">
+                <strong>{content.name}</strong>
+                <a href="#work">Work</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <Header />
+            </nav>
+            <Scene />
+            <section id="work" className="work" aria-labelledby="selected">
+                <div className="chapter tag">
+                    <h2 id="selected">The problems behind the projects</h2>
+                    <span>01 — 04</span>
+                </div>
+                <div className="pieces">
+                    {projects.map(({slug, title, cover, url, linkLabel, summary}, index) => (
+                        <article key={slug}>
+                            {cover && <div className="cover"><Image src={cover} alt="" fill unoptimized /></div>}
+                            <div className="copy">
+                                <small>0{index + 1} / {["Location", "Daily habits", "Motion", "Open source"][index]}</small>
+                                <h3>{title}</h3>
+                                <p className="hook">{["Right task. Wrong place.","The glass is empty. The log is too.","The animation is smooth. The tap still feels late.","Five hundred commits. Which days did I show up?"][index]}</p>
+                                <div className="detail">{Markdoc.renderers.react(Markdoc.transform(summary.children), React)}</div>
+                                {url && <a href={url}>{linkLabel || title} <i aria-hidden="true">↗</i></a>}
+                            </div>
+                        </article>
+                    ))}
+                </div>
+                {content.githubUrl && <a className="go" href={content.githubUrl}>More on GitHub ↗</a>}
             </section>
-
-            {projects.length > 0 && (
-                <AppCarousel>
-                        {projects.map(({ slug, title, cover, url, linkLabel, icon, wordmark, wordmarkDark, summary }) => (
-                            <li key={slug} className="aspect-3/4 w-[min(76vw,26rem)] shrink-0 snap-start">
-                                <article
-                                    className="relative flex size-full items-end rounded-4xl bg-size-[100%_100%,50%_auto] data-[cover=true]:bg-size-[100%_100%,100%_auto] motion-safe:data-[cover=true]:hover:bg-size-[100%_100%,105%_auto] bg-center bg-no-repeat p-5 text-white motion-safe:transition-[background-size] motion-safe:duration-500 lg:p-7"
-                                    style={{
-                                        backgroundImage: [
-                                            "linear-gradient(to top, rgb(0 0 0 / 72%), rgb(0 0 0 / 38%) 16%, rgb(0 0 0 / 10%) 32%, transparent 46%)",
-                                            cover || icon ? `url(${JSON.stringify(cover || icon)})` : "none",
-                                        ].join(", "),
-                                        backgroundColor: cover ? undefined : "#334155",
-                                    }}
-                                    data-cover={cover ? "true" : "false"}
-                                >
-                                    <span aria-hidden="true" className="absolute right-5 bottom-5 grid size-9 place-items-center rounded-full bg-white/20 text-2xl lg:right-7 lg:bottom-7">+</span>
-                                    <ProjectSheet
-                                        headingClassName="relative flex min-h-9 items-center pr-11 text-xl leading-tight font-medium tracking-tight lg:text-2xl"
-                                        title={title}
-                                        url={url}
-                                        linkLabel={linkLabel}
-                                        icon={icon}
-                                        wordmark={wordmark}
-                                        wordmarkDark={wordmarkDark}
-                                    >
-                                        {summary.children.length > 0
-                                            ? Markdoc.renderers.react(Markdoc.transform(summary.children), React)
-                                            : undefined}
-                                    </ProjectSheet>
-                                </article>
-                            </li>
-                        ))}
-                    <li className="aspect-3/4 w-[min(76vw,26rem)] shrink-0 snap-start">
-                        <a
-                            href={content.emailUrl ?? undefined}
-                            draggable={false}
-                            className="flex size-full flex-col justify-end rounded-4xl bg-[#22236c] bg-[url(/images/invitation-sky.svg)] bg-cover bg-center p-5 text-white lg:p-7"
-                        >
-                            <span className="flex items-end justify-between gap-3 text-3xl leading-tight font-medium tracking-tight lg:text-4xl">
-                                <span className="text-balance">Let&apos;s build an app together</span>
-                                <RiArrowRightUpLine aria-hidden="true" className="size-9 shrink-0 rounded-full bg-white/20 p-1.5" />
-                            </span>
-                        </a>
-                    </li>
-                </AppCarousel>
-            )}
-            {content.githubUrl && (
-                <a
-                    href={content.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mx-auto mt-12 block w-fit rounded-full bg-current/5 px-8 py-4 text-lg font-medium transition-colors hover:bg-current/10 md:mt-16 md:px-10 md:py-5 md:text-xl"
-                >
-                    View more on GitHub
-                </a>
-            )}
-
-            <section aria-labelledby="skills-heading" className="mx-auto mt-28 max-w-7xl md:mt-44">
+            <section aria-labelledby="skills-heading" className="skills" id="skills">
                 <h2
                     id="skills-heading"
                     className="mb-8 text-[clamp(5rem,12vw,11rem)] leading-[0.95] font-medium tracking-[-0.075em] md:mb-14"
@@ -198,61 +158,18 @@ export default async function Home() {
                 </dl>
             </section>
 
-            <section aria-labelledby="contact-cta-heading">
-                <AppCarousel label="Contact">
-                    {(
-                        [
-                            {
-                                label: "GitHub",
-                                url: content.githubUrl,
-                                background: "url(/images/contact/github.svg)",
-                            },
-                            {
-                                label: "LinkedIn",
-                                url: content.linkedinUrl,
-                                background: "url(/images/contact/linkedin.svg)",
-                            },
-                            {
-                                label: "Email",
-                                url: content.emailUrl,
-                                background: "url(/images/contact/email.svg)",
-                            },
-                            {
-                                label: "Download CV",
-                                url: "/Klaudjo_Shkurta_Android_Resume.pdf",
-                                background: "url(/images/contact/cv.svg)",
-                            },
-                            {
-                                label: "Let's build an app together",
-                                url: content.emailUrl,
-                                background: "url(/images/contact/build.svg)",
-                            },
-                        ] as const
-                    ).map(
-                        ({ label, url, background }) =>
-                            url && (
-                                <li key={label} className="aspect-3/4 w-[min(76vw,26rem)] shrink-0 snap-start">
-                                    <a
-                                        draggable={false}
-                                        href={url}
-                                        download={url.endsWith(".pdf") || undefined}
-                                        className="flex size-full items-end rounded-4xl bg-center bg-size-[100%_100%] p-5 text-3xl leading-tight font-medium tracking-tight text-white motion-safe:transition-[background-size] motion-safe:duration-500 motion-safe:hover:bg-size-[105%_105%] lg:p-7 lg:text-4xl"
-                                        style={{ backgroundImage: `linear-gradient(to top, rgb(9 5 31 / 82%), transparent 48%), ${background}` }}
-                                    >
-                                        <span className="text-balance">{label}</span>
-                                    </a>
-                                </li>
-                            ),
-                    )}
-                </AppCarousel>
-                <h2
-                    id="contact-cta-heading"
-                    className="mx-auto mt-20 max-w-[23ch] text-center md:mt-24 text-balance text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.05em]"
-                >
-                    {content.contactHeading ||
-                        "I enjoy building new things and improving what already exists."}
-                </h2>
+            <section className="end" id="contact">
+                <p className="tag">One more question</p>
+                <h2>What bugs <em>you?</em></h2>
+                {content.emailUrl && <a className="go" href={content.emailUrl}>Let’s build an app together <i>↗</i></a>}
+                <footer>
+                    {content.githubUrl && <a href={content.githubUrl}>GitHub ↗</a>}
+                    {content.linkedinUrl && <a href={content.linkedinUrl}>LinkedIn ↗</a>}
+                    <a download href="/Klaudjo_Shkurta_Android_Resume.pdf">Download CV ↓</a>
+                    <a href="#">Back to top ↑</a>
+                </footer>
             </section>
         </main>
     );
 }
+
