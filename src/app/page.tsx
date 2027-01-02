@@ -18,6 +18,7 @@ import AppCarousel from "@/components/app-carousel";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 const reader = createReader(process.cwd(), config);
+const projectSlugs = ["hopwise", "hydro", "micro-interactions", "gitme"];
 
 const skillGroups = [
     {
@@ -68,18 +69,15 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-    const [content, projectEntries] = await Promise.all([
+    const [content, projects] = await Promise.all([
         reader.singletons.home.readOrThrow(),
-        reader.collections.projects.all(),
+        Promise.all(
+            projectSlugs.map(async (slug) => {
+                const entry = await reader.collections.projects.readOrThrow(slug);
+                return { slug, ...entry, summary: (await entry.summary()).node };
+            }),
+        ),
     ]);
-
-    const projects = await Promise.all(
-        projectEntries.map(async ({ slug, entry }) => ({
-            slug,
-            ...entry,
-            summary: (await entry.summary()).node,
-        })),
-    );
 
     return (
         <main
@@ -138,7 +136,29 @@ export default async function Home() {
                                 </article>
                             </li>
                         ))}
+                    <li className="aspect-3/4 w-[min(76vw,26rem)] shrink-0 snap-start">
+                        <a
+                            href={content.emailUrl ?? undefined}
+                            draggable={false}
+                            className="flex size-full flex-col justify-end rounded-4xl bg-[#22236c] bg-[url(/images/invitation-sky.svg)] bg-cover bg-center p-5 text-white lg:p-7"
+                        >
+                            <span className="flex items-end justify-between gap-3 text-3xl leading-tight font-medium tracking-tight lg:text-4xl">
+                                <span className="text-balance">Let&apos;s build an app together</span>
+                                <RiArrowRightUpLine aria-hidden="true" className="size-9 shrink-0 rounded-full bg-white/20 p-1.5" />
+                            </span>
+                        </a>
+                    </li>
                 </AppCarousel>
+            )}
+            {content.githubUrl && (
+                <a
+                    href={content.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mx-auto mt-12 block w-fit rounded-full bg-current/5 px-8 py-4 text-lg font-medium transition-colors hover:bg-current/10 md:mt-16 md:px-10 md:py-5 md:text-xl"
+                >
+                    View more on GitHub
+                </a>
             )}
 
             <section aria-labelledby="skills-heading" className="mx-auto mt-28 max-w-7xl md:mt-44">
