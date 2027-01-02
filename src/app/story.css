@@ -1,12 +1,9 @@
-﻿
+
 .story { background:var(--paper); color:var(--ink); padding:0 6vw; overflow:clip; min-height:100vh }
 .story[data-theme=dark] { --paper:var(--night); --ink:var(--light); --accent:var(--bright) }
 @media(prefers-color-scheme:dark) {
  .story[data-theme=system] { --paper:var(--night); --ink:var(--light); --accent:var(--bright) }
 }
-.story nav,.story footer,.story .chapter {display:flex;align-items:center;gap:clamp(14px,3vw,54px);flex-wrap:wrap}
-.story nav {min-height:88px;position:relative;z-index:3}
-.story nav strong {margin-right:auto;letter-spacing:-.05em;font-size:1.35rem}
 .story a,.story button {cursor:pointer}
 .story a {display:inline-flex;align-items:center;gap:12px;transition:color .25s,transform .35s,background .25s}
 .story a:hover {color:var(--accent);transform:translateY(-3px)}
@@ -16,26 +13,13 @@
 .story :focus-visible {outline:3px solid currentColor;outline-offset:5px}
 .story .tag,.story small {font:500 clamp(11px,1vw,15px)/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
 .story h1,.story .end h2,.story .work h3 {font-weight:550;letter-spacing:-.07em;line-height:.96;text-wrap:balance}
-.story h1 {font-size:clamp(56px,7vw,138px);margin:24px 0}
 .story em {font-style:normal;color:var(--accent)}
-.story .lead,.story .work p {font-size:clamp(17px,1.45vw,24px);line-height:1.45;max-width:40ch;text-wrap:pretty}
-.story .intro {position:relative;z-index:1;animation:arrive .85s both}
-.story .go {margin-top:30px;border-radius:99px;background:var(--ink);color:var(--paper);padding:15px 25px;font-weight:550}
 .story .go:hover {background:var(--accent);color:var(--paper)}
-.story .scene {min-height:min(820px,82svh);display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;padding:4vw 0}
-.story .art {position:relative;min-width:0;perspective:1100px}
-.story .art svg {width:100%;display:block;overflow:visible}
-.story .art button {transition:transform .45s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}
-.story .art button:hover {transform:translateY(-5px) rotate(-2deg)}
-.story .chapter {justify-content:space-between;padding:24px 0;border-block:1px solid color-mix(in srgb,currentColor 35%,transparent);margin:7vw 0 4vw}
 .story .work {position:relative}
 .story .work h3 {font-size:clamp(40px,5vw,100px);margin:18px 0}
 .story .work .hook {font-weight:550;margin-bottom:12px}
 .story .work .detail {opacity:.78}
 .story .work a {margin-top:20px;font-weight:600;border-bottom:1px solid;padding-block:6px}
-.story .cover {display:block;position:relative;overflow:hidden;border-radius:28px;aspect-ratio:3/4;background:var(--accent)}
-.story .cover img {object-fit:cover;transition:scale .7s cubic-bezier(.2,.8,.2,1),rotate .7s}
-.story article:hover img {scale:1.07;rotate:2deg}
 .story .skills,.story .end {padding:10vw 0 4vw}
 .story .skills h2 {font-size:clamp(48px,7vw,128px)}
 .story .skills dd {font-size:clamp(24px,2.7vw,49px)}
@@ -47,17 +31,8 @@
 @keyframes spin {to {rotate:360deg}}
 @media(prefers-reduced-motion:no-preference) {
  html {scroll-behavior:smooth}
- @supports (animation-timeline:view()) {
- .story article,.story .skills dl>div,.story .end {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 36%}
- }
 }
 @media(max-width:760px) {
- .story nav {gap:14px;font-size:14px;min-height:72px}
- .story nav strong {font-size:17px}
- .story nav a[href="#skills"] {display:none}
- .story .scene {grid-template-columns:1fr;gap:38px;min-height:auto;padding:45px 0}
- .story h1 {font-size:clamp(44px,12vw,76px)}
- .story .chapter {margin:56px 0 32px}
  .story .skills,.story .end {padding-top:80px}
  .story footer {gap:20px}
 }
@@ -65,26 +40,60 @@
  .story *,.story *::before,.story *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-.story{--paper:#f6f5f0;--ink:#131313;--accent:#d53913;--night:#141414;--light:#f8f6ef;--bright:#ff653f}
-.story nav{border-bottom:2px solid}
-.story .scene {grid-template-columns:55% 45%}
-.story h1 {font-size:clamp(72px,10.6vw,230px);font-weight:750;line-height:.85;letter-spacing:-.09em;margin:42px 0}
-.story h1 em{display:inline-block;animation:stamp .6s cubic-bezier(.15,1.4,.4,1)}
-@keyframes stamp{from{transform:translateY(-25%) rotate(-12deg);opacity:0}}
-.scene .lead{animation:arrive .4s both;min-height:4.5em}
-.story .art button{display:grid;place-items:center;gap:18px;width:100%}
-.orbit {animation:spin 48s linear infinite}
-.orbit rect{transform-box:fill-box;transform-origin:center;transition:all .9s cubic-bezier(.24,1,.28,1)}
-.art button:hover path {transform:translateX(7px)}
-.art path {transition:transform .35s}
-.story .chapter{border-width:2px 0;margin-bottom:0}
-.work article{position:relative;padding:4vw 0;border-bottom:1px solid;display:grid;grid-template-columns:1fr 25%;align-items:center;gap:4vw}
-.story .cover{order:1;border-radius:4px;transition:rotate .45s}
-.story .work h3 {font-size:clamp(64px,8vw,164px);font-weight:700;letter-spacing:-.085em;transition:letter-spacing .5s}
-.story .work article:hover h3{letter-spacing:-.065em}
-.story .work article:hover .cover{rotate:5deg}
-.story .work .hook{color:var(--accent)}
-.story .work p{max-width:48ch}
-.story .end h2 {font-size:clamp(72px,13vw,230px);font-weight:750}
-@media(max-width:760px){.story .scene{display:flex;flex-direction:column;align-items:start}.story h1{font-size:19vw;margin:22px 0}.story .art{width:80%;align-self:center}.work article{display:flex;flex-direction:column;padding:45px 0;align-items:start;gap:24px}.story .cover{order:0;width:54%}.story .work h3{font-size:14vw}}
+.story {--paper:#f8f8f6;--ink:#191917;--accent:#cf3817;--night:#151514;--light:#f8f8f6;--bright:#ff805f;padding-top:36px}
+.story header {height:44px}
+.story .scene {min-height:clamp(460px,68svh,850px);display:grid;place-items:center;text-align:center;padding:64px 0}
+.story h1 {font-size:clamp(52px,7.9vw,140px);letter-spacing:-.067em;line-height:1.02;max-width:19ch;font-weight:550;animation:arrive .85s both}
+.story .work p {font-size:clamp(17px,1.4vw,25px);line-height:1.4;max-width:42ch}
+.story .work .detail {margin-top:12px}
+.byline {display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:55px;flex-wrap:wrap}
+.byline a,.story .go {border:1px solid;border-radius:99px;padding:14px 22px}
+.story .go {margin-top:20px}
+.story .end h2 {font-size:clamp(70px,12vw,220px);font-weight:700}
+.story .skills h2 {font-weight:700;letter-spacing:-.075em}
+.story .skills button:hover {scale:1.06}
+.story .work button {transition:background .3s, color .3s, scale .3s}
+.story .work a:hover {color:inherit;transform:translateX(5px)}
+.story .work small {display:block}
+.story .work h3 {overflow-wrap:anywhere}
+.story .work h2 {font-weight:500}
+@media(max-width:760px){
+ .story {padding-top:22px}
+ .story .scene {min-height:clamp(340px,56svh,550px);padding:56px 0}
+ .story h1 {font-size:clamp(38px,11vw,74px)}
+ .story .byline{font-size:15px;margin-top:35px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ @supports(animation-timeline:view()) {
+ .story .skills dl>div,.story .end {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 36%}
+ }
+}
+
+.story footer {display:flex;align-items:center;gap:clamp(16px,3vw,54px);flex-wrap:wrap}
+.mark {width:100%;display:block;transition:rotate .9s cubic-bezier(.18,.8,.2,1)}
+.mark > g {transform-origin:center;animation:spin 50s linear infinite}
+.mark rect {transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.mark:hover {rotate:38deg}
+
+.story h1 {font-weight:500;max-width:18ch}
+.story h1 em {display:inline-block;animation:dot 1.2s ease-out}
+@keyframes dot {0%,45%{transform:translateY(-.6em);opacity:0}70%{transform:translateY(0)}85%{transform:translateY(-.16em)}}
+.row {border-top:1px solid}
+.row:last-child {border-bottom:1px solid}
+.row button {width:100%;display:flex;align-items:center;text-align:left;gap:3vw;padding:2vw 0;font-size:clamp(35px,6.6vw,134px);letter-spacing:-.07em;line-height:1;font-weight:650}
+.row button:hover,.row button[aria-expanded=true] span {color:var(--accent)}
+.row button span {margin-left:auto;transition:rotate .45s;font-weight:350}
+.row button[aria-expanded=true] span {rotate:45deg}
+.fold {display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.2,.8,.2,1)}
+.row:has([aria-expanded=true]) .fold {grid-template-rows:1fr}
+.fold>div {overflow:hidden}
+.inside {display:grid;grid-template-columns:35% 1fr;align-items:center;gap:8vw;padding:1vw 5vw 4vw}
+.mark {color:#ff5025}
+.row:nth-child(2) .mark {color:#388eff}
+.row:nth-child(3) .mark {color:#9e75ff}
+.row:nth-child(4) .mark {color:#25aa73}
+.fold[inert] .mark {rotate:-90deg}
+.story .inside h3 {display:none}
+.story .inside .hook {font-size:clamp(28px,3vw,60px);letter-spacing:-.05em;line-height:1.04;margin:20px auto}
+@media(max-width:760px){.row button{padding:24px 0;font-size:8vw}.inside{grid-template-columns:1fr;padding:0 6px 36px}.mark{width:53%;margin:auto}}
 

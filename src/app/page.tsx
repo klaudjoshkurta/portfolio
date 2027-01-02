@@ -1,6 +1,4 @@
-import React from "react";
-import Image from "next/image";
-
+﻿import React from "react";
 import type { Metadata } from "next";
 import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
@@ -85,35 +83,27 @@ export default async function Home() {
             <InlineScript
                 html={`(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.currentScript.parentElement.setAttribute("data-theme",t)}catch(e){}})()`}
             />
-            <nav aria-label="Main">
-                <strong>{content.name}</strong>
-                <a href="#work">Work</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-                <Header />
-            </nav>
-            <Scene />
-            <section id="work" className="work" aria-labelledby="selected">
-                <div className="chapter tag">
-                    <h2 id="selected">The problems behind the projects</h2>
-                    <span>01 — 04</span>
-                </div>
-                <div className="pieces">
-                    {projects.map(({slug, title, cover, url, linkLabel, summary}, index) => (
-                        <article key={slug}>
-                            {cover && <div className="cover"><Image src={cover} alt="" fill unoptimized /></div>}
-                            <div className="copy">
-                                <small>0{index + 1} / {["Location", "Daily habits", "Motion", "Open source"][index]}</small>
-                                <h3>{title}</h3>
-                                <p className="hook">{["Right task. Wrong place.","The glass is empty. The log is too.","The animation is smooth. The tap still feels late.","Five hundred commits. Which days did I show up?"][index]}</p>
-                                <div className="detail">{Markdoc.renderers.react(Markdoc.transform(summary.children), React)}</div>
-                                {url && <a href={url}>{linkLabel || title} <i aria-hidden="true">↗</i></a>}
-                            </div>
-                        </article>
-                    ))}
-                </div>
-                {content.githubUrl && <a className="go" href={content.githubUrl}>More on GitHub ↗</a>}
-            </section>
+            <Header />
+            <Scene>
+                {projects.map(({slug, title, url, linkLabel, summary}, index) => (
+                    <article key={slug} className={slug}>
+                        <small>0{index + 1} / {["Location", "Daily habits", "Motion", "Open source"][index]}</small>
+                        <h3>{title}</h3>
+                        <p className="hook">{[
+                            "A shopping list is only useful if I remember it at the shop.",
+                            "I wanted to log a glass of water before I put it down.",
+                            "Why does one tap feel better than another?",
+                            "I wanted to see a year of small commits at a glance.",
+                        ][index]}</p>
+                        <div className="detail">{Markdoc.renderers.react(Markdoc.transform(summary.children), React)}</div>
+                        {url && <a href={url}>{linkLabel || title} <i aria-hidden="true">↗</i></a>}
+                    </article>
+                ))}
+            </Scene>
+            <div className="byline">
+                <p>{content.name} · Android developer in Athens</p>
+                {content.githubUrl && <a href={content.githubUrl}>More on GitHub ↗</a>}
+            </div>
             <section aria-labelledby="skills-heading" className="skills" id="skills">
                 <h2
                     id="skills-heading"
@@ -172,4 +162,5 @@ export default async function Home() {
         </main>
     );
 }
+
 

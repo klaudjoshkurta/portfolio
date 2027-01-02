@@ -1,35 +1,44 @@
-﻿"use client";
-import {useState} from "react";
+"use client";
 
-const verbs=["forget.","skip.","notice.","repeat."];
-const colors=["#ff4924","#a789ff","#31caa4","#ffb21f"];
-export default function Scene() {
-    const [frame,setFrame]=useState(0);
-    return <section className="scene">
-        <div className="intro">
-            <p className="tag">Independent Android developer · Athens</p>
-            <h1>Things <br/>we <em key={frame}>{verbs[frame]}</em></h1>
-            <p className="lead" key={verbs[frame]}>{[
-                "The errand we remember just after we pass the shop. That’s where my Android apps begin.",
-                "One glass of water. Too many steps to log it. What if it took one tap?",
-                "That tiny pause between pressing a button and seeing it respond. I build experiments around it.",
-                "Writing code, day after day. I turned the record of that habit into a calendar.",
-            ][frame]}</p>
-            <a className="go" href="#work">See all four ↓</a>
-        </div>
-        <div className="art">
-            <button aria-label="Cycle through four project stories" onClick={()=>setFrame((frame+1)%4)}>
-                <svg viewBox="-260 -260 520 520" aria-hidden="true">
-                    <g className="orbit">
-                        {Array.from({length:36},(_,i)=><g key={i} transform={`rotate(${i*10})`}>
-                            <rect x={[-10,-20,-6,-12][frame]} y={[-246,-226,-238,-216][frame]} width={[22,38,12,24][frame]} height={[158,119,178,132][frame]} rx={[11,1,6,12][frame]} fill={colors[frame]} style={{transform:`rotate(${[24,45,0,66][frame]+Math.sin(i*Math.PI/6)*[0,14,24,16][frame]}deg)`,transitionDelay:i*9+"ms"}}/>
-                        </g>)}
-                    </g>
-                    <circle r="77" fill="var(--ink)"/>
-                    <path d="M-26 0H26M6-20L26 0 6 20" fill="none" stroke="var(--paper)" strokeWidth="5"/>
-                </svg>
-                <span className="tag" aria-live="polite">0{frame+1} / 04 · Next story</span>
-            </button>
-        </div>
-    </section>
+import {Children, useState, type ReactNode} from "react";
+
+const names = ["Hopwise", "Hydro", "Micro Interactions", "Gitme"];
+
+function Mark({index}: {index:number}) {
+    return <svg viewBox="-150 -150 300 300" className="mark" aria-hidden="true">
+        <g>
+            {Array.from({length:32},(_,n)=>(
+                <g key={n} transform={`rotate(${n*11.25})`}>
+                    <rect x="-7" y={-130+(index===1?Math.cos(n*Math.PI/4)*12:0)}
+                        width={[16,10,21,13][index]} height={[86,68,70,100][index]}
+                        rx={[8,5,0,2][index]} fill="currentColor"
+                        style={{transform:`rotate(${[24,0,53,-38][index]}deg)`}}/>
+                </g>
+            ))}
+        </g>
+    </svg>;
+}
+
+export default function Scene({children}:{children:ReactNode}) {
+    const [active,setActive]=useState(0);
+    return <>
+        <section className="scene">
+            <h1>I build Android apps for everyday annoyances<em>.</em></h1>
+        </section>
+        <section className="work" aria-label="Project index">
+            {Children.toArray(children).map((child,i)=>(
+                <div className="row" key={names[i]}>
+                    <h2><button aria-expanded={active===i} aria-controls={"project-"+i}
+                        onClick={()=>setActive(active===i?-1:i)}>
+                        <small>0{i+1}</small>{names[i]}<span aria-hidden="true">+</span>
+                    </button></h2>
+                    <div className="fold" inert={active!==i} id={"project-"+i}>
+                        <div><div className="inside">
+                            <Mark index={i}/>{child}
+                        </div></div>
+                    </div>
+                </div>
+            ))}
+        </section>
+    </>;
 }
