@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
 
-export default function AppCarousel({ children }: { children: ReactNode }) {
+export default function AppCarousel({ children, label = "Apps" }: { children: ReactNode; label?: string }) {
     const list = useRef<HTMLUListElement>(null);
     const drag = useRef<{ id: number; x: number; left: number } | null>(null);
     const dragged = useRef(false);
@@ -44,11 +44,11 @@ export default function AppCarousel({ children }: { children: ReactNode }) {
     }
 
     return (
-        <section aria-label="Apps" aria-roledescription="carousel" className="relative mt-32 md:mt-48">
+        <section aria-label={label} aria-roledescription="carousel" className="relative mt-32 md:mt-48">
             <ul
                 ref={list}
                 tabIndex={0}
-                aria-label="Browse apps"
+                aria-label={`Browse ${label.toLowerCase()}`}
                 onPointerDown={event => {
                     dragged.current = false;
                     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -93,7 +93,7 @@ export default function AppCarousel({ children }: { children: ReactNode }) {
                 <button
                     key={direction}
                     type="button"
-                    aria-label={direction < 0 ? "Previous app" : "Next app"}
+                    aria-label={`${direction < 0 ? "Previous" : "Next"} card in ${label}`}
                     disabled={direction < 0 ? !canGoBack : !canGoForward}
                     onClick={() => move(direction)}
                     className={`absolute top-1/2 z-20 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-zinc-900 shadow-md transition-colors hover:bg-white disabled:hidden ${direction < 0 ? "-left-3" : "-right-3"}`}

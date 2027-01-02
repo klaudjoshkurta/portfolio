@@ -27,7 +27,7 @@ type Props = {
     wordmarkDark?: string | null;
     /** Classes for the title shown under the sticker. */
     headingClassName?: string;
-    /** The project's summary, rendered on the server. */
+    hiddenCount?: number;
     children?: ReactNode;
 };
 
@@ -36,7 +36,7 @@ type Props = {
  * Material 3's: it slides up over a scrim, has a drag handle, and is dismissed
  * by dragging it down, tapping the scrim, pressing Escape or the close button.
  */
-export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wordmarkDark, headingClassName, children }: Props) {
+export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wordmarkDark, headingClassName, hiddenCount, children }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const scrimRef = useRef<HTMLDivElement>(null);
@@ -99,6 +99,7 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
 
     const onPointerDown = (event: React.PointerEvent) => {
         // Let buttons and links inside the sheet work normally.
+        if (hiddenCount !== undefined && (event.target as HTMLElement).closest("[data-sheet-content]")) return;
         if ((event.target as HTMLElement).closest("a, button")) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         drag.current = { startY: event.clientY, lastY: event.clientY, lastTime: event.timeStamp, velocity: 0 };
@@ -132,20 +133,24 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
 
     return (
         <>
-            <h3 className={headingClassName}>{title}</h3>
-            {/* Covers the whole slot, so clicking the sticker or its title opens the sheet. */}
+            {hiddenCount === undefined && <h3 className={headingClassName}>{title}</h3>}
+
             <button
                 type="button"
                 onClick={open}
                 aria-haspopup="dialog"
-                aria-label={title}
-                className="absolute inset-0 z-10 cursor-pointer rounded-4xl"
-            />
+                aria-label={hiddenCount === undefined ? title : `Show all ${title} skills (${hiddenCount} more)`}
+                className={hiddenCount === undefined
+                    ? "absolute inset-0 z-10 cursor-pointer rounded-4xl"
+                    : "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full bg-current/10 px-[0.55em] align-middle text-[0.7em] tracking-tight transition-colors hover:bg-current/20"}
+            >
+                {hiddenCount !== undefined && `+${hiddenCount}`}
+            </button>
 
             <dialog
                 ref={dialogRef}
                 aria-labelledby={headingId}
-                className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-transparent p-0 text-left text-base font-normal opacity-100 backdrop:bg-transparent"
+                className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-transparent p-0 text-left text-base font-normal tracking-normal opacity-100 backdrop:bg-transparent"
             >
                 {/* Scrim: tapping it dismisses the sheet. */}
                 <div
@@ -169,7 +174,7 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
                         <span className="h-1 w-8 rounded-full bg-[#79747e]/40 group-data-[theme=dark]:bg-white/30 group-data-[theme=system]:dark:bg-white/30" />
                     </div>
 
-                    <div className="flex flex-col items-center overflow-y-auto px-6 pt-4 text-center">
+                    <div data-sheet-content className="flex flex-col items-center overflow-y-auto overscroll-contain px-6 pt-4 text-center">
                         {wordmark ? (
                             // The wordmark spells the name, so the heading stays for screen readers only.
                             <>
@@ -214,7 +219,7 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
                         </div>
 
                         <div className="mt-8 flex w-full max-w-110 flex-col gap-3">
-                            {url ? (
+                            {hiddenCount !== undefined ? null : url ? (
                                 <a
                                     href={url}
                                     className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[#1b1b1b] px-6 text-sm font-medium text-white group-data-[theme=dark]:bg-[#e4e4e4] group-data-[theme=dark]:text-[#1b1b1b] group-data-[theme=system]:dark:bg-[#e4e4e4] group-data-[theme=system]:dark:text-[#1b1b1b]"
