@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import { RiArrowRightUpLine } from "@remixicon/react";
+import { ArrowUpRight } from "lucide-react";
 
 // One smooth, spring-like curve (fast start, long gentle settle) for every move, so
 // opening, closing and snapping back all feel the same. The scrim fades on the same clock.
@@ -208,7 +208,7 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
                                 )}
                                 <h2
                                     id={headingId}
-                                    className="mt-5 text-[28px] leading-9 font-medium tracking-[-0.5px]"
+                                    className="mt-4 w-full max-w-full text-balance"
                                 >
                                     {title}
                                 </h2>
@@ -225,7 +225,7 @@ export default function ProjectSheet({ title, url, linkLabel, icon, wordmark, wo
                                     className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[#1b1b1b] px-6 text-sm font-medium text-white group-data-[theme=dark]:bg-[#e4e4e4] group-data-[theme=dark]:text-[#1b1b1b] group-data-[theme=system]:dark:bg-[#e4e4e4] group-data-[theme=system]:dark:text-[#1b1b1b]"
                                 >
                                     {linkLabel || `Open ${title}`}
-                                    <RiArrowRightUpLine size={16} aria-hidden="true" />
+                                    <ArrowUpRight size={16} aria-hidden="true" />
                                 </a>
                             ) : (
                                 <p className="inline-flex h-12 items-center justify-center rounded-full bg-black/5 px-6 text-sm font-medium text-[#5e5e5e] group-data-[theme=dark]:bg-white/8 group-data-[theme=dark]:text-[#a0a0a0] group-data-[theme=system]:dark:bg-white/8 group-data-[theme=system]:dark:text-[#a0a0a0]">

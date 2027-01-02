@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function AppCarousel({ children, label = "Apps" }: { children: ReactNode; label?: string }) {
     const list = useRef<HTMLUListElement>(null);
@@ -98,7 +98,9 @@ export default function AppCarousel({ children, label = "Apps" }: { children: Re
                     onClick={() => move(direction)}
                     className={`absolute top-1/2 z-20 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-zinc-900 shadow-md transition-colors hover:bg-white disabled:hidden ${direction < 0 ? "-left-3" : "-right-3"}`}
                 >
-                    {direction < 0 ? <RiArrowLeftLine /> : <RiArrowRightLine />}
+                    {direction < 0
+                        ? <ArrowLeft size={20} aria-hidden="true" />
+                        : <ArrowRight size={20} aria-hidden="true" />}
                 </button>
             ))}
         </section>

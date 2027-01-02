@@ -1,4 +1,5 @@
-﻿import React from "react";
+import React from "react";
+import Image from "next/image";
 import type { Metadata } from "next";
 import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
@@ -7,6 +8,7 @@ import Header from "@/components/header";
 import { InlineScript } from "@/components/inline-script";
 import ProjectSheet from "@/components/project-sheet";
 import Scene from "./scene";
+import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import "./story.css";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
@@ -86,24 +88,41 @@ export default async function Home() {
             <Header />
             <Scene>
                 {projects.map(({slug, title, url, linkLabel, summary}, index) => (
-                    <article key={slug} className={slug}>
-                        <small>0{index + 1} / {["Location", "Daily habits", "Motion", "Open source"][index]}</small>
-                        <h3>{title}</h3>
-                        <p className="hook">{[
-                            "A shopping list is only useful if I remember it at the shop.",
-                            "I wanted to log a glass of water before I put it down.",
-                            "Why does one tap feel better than another?",
-                            "I wanted to see a year of small commits at a glance.",
-                        ][index]}</p>
-                        <div className="detail">{Markdoc.renderers.react(Markdoc.transform(summary.children), React)}</div>
-                        {url && <a href={url}>{linkLabel || title} <i aria-hidden="true">↗</i></a>}
-                    </article>
+                    <React.Fragment key={slug}>
+                        <Image
+                            className="app-screen"
+                            src={`/images/projects/${slug}/screen.png`}
+                            alt={`${title} home screen`}
+                            width={1080}
+                            height={2400}
+                            sizes="(max-width: 760px) 62vw, (max-width: 1400px) 26vw, 364px"
+                        />
+                        <article className={slug}>
+                            <h3>{title}</h3>
+                            <p className="hook">{[
+                                "A shopping list is only useful if I remember it at the shop.",
+                                "I wanted to log a glass of water before I put it down.",
+                                "Why does one tap feel better than another?",
+                                "I wanted to see a year of small commits at a glance.",
+                            ][index]}</p>
+                            <div className="detail">{Markdoc.renderers.react(Markdoc.transform(summary.children), React)}</div>
+                            {url && (
+                                <a href={url}>
+                                    {linkLabel || title}
+                                    <ArrowUpRight size={18} aria-hidden="true" />
+                                </a>
+                            )}
+                        </article>
+                    </React.Fragment>
                 ))}
+                {content.githubUrl && (
+                    <article className="github-card">
+                        <h3>More on GitHub</h3>
+                        <p>Explore my projects, experiments, and open-source work.</p>
+                        <a href={content.githubUrl}>Visit my GitHub</a>
+                    </article>
+                )}
             </Scene>
-            <div className="byline">
-                <p>{content.name} · Android developer in Athens</p>
-                {content.githubUrl && <a href={content.githubUrl}>More on GitHub ↗</a>}
-            </div>
             <section aria-labelledby="skills-heading" className="skills" id="skills">
                 <h2
                     id="skills-heading"
@@ -112,17 +131,12 @@ export default async function Home() {
                     Skills
                 </h2>
                 <dl className="border-b border-current/20">
-                    {skillGroups.map(({ name, skills }, index) => (
+                    {skillGroups.map(({ name, skills }) => (
                         <div
                             key={name}
                             className="grid gap-4 border-t border-current/20 py-7 md:grid-cols-[26%_1fr] md:gap-8 md:py-10"
                         >
-                            <dt className="flex items-baseline gap-3 text-base font-medium tracking-tight md:pt-2 lg:text-lg">
-                                <span aria-hidden="true" className="font-mono text-xs tracking-normal opacity-60">
-                                    {String(index + 1).padStart(2, "0")}
-                                </span>
-                                {name}
-                            </dt>
+                            <dt className="text-base font-medium tracking-tight md:pt-2 lg:text-lg">{name}</dt>
                             <dd className="min-w-0 wrap-anywhere text-[clamp(1.65rem,3.5vw,3.5rem)] leading-[1.2] font-medium tracking-[-0.045em]">
                                 <ul className="inline">
                                     {skills.slice(0, visibleSkillCount).map(skill => (
@@ -149,14 +163,18 @@ export default async function Home() {
             </section>
 
             <section className="end" id="contact">
-                <p className="tag">One more question</p>
                 <h2>What bugs <em>you?</em></h2>
-                {content.emailUrl && <a className="go" href={content.emailUrl}>Let’s build an app together <i>↗</i></a>}
+                {content.emailUrl && (
+                    <a className="go" href={content.emailUrl}>
+                        Let’s build an app together
+                        <ArrowUpRight aria-hidden="true" />
+                    </a>
+                )}
                 <footer>
-                    {content.githubUrl && <a href={content.githubUrl}>GitHub ↗</a>}
-                    {content.linkedinUrl && <a href={content.linkedinUrl}>LinkedIn ↗</a>}
-                    <a download href="/Klaudjo_Shkurta_Android_Resume.pdf">Download CV ↓</a>
-                    <a href="#">Back to top ↑</a>
+                    {content.githubUrl && <a href={content.githubUrl}>GitHub <ArrowUpRight aria-hidden="true" /></a>}
+                    {content.linkedinUrl && <a href={content.linkedinUrl}>LinkedIn <ArrowUpRight aria-hidden="true" /></a>}
+                    <a download href="/Klaudjo_Shkurta_Android_Resume.pdf">Download CV <ArrowDown aria-hidden="true" /></a>
+                    <a href="#">Back to top <ArrowUp aria-hidden="true" /></a>
                 </footer>
             </section>
         </main>

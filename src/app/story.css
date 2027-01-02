@@ -8,10 +8,9 @@
 .story a {display:inline-flex;align-items:center;gap:12px;transition:color .25s,transform .35s,background .25s}
 .story a:hover {color:var(--accent);transform:translateY(-3px)}
 .story a:active,.story button:active {scale:.96}
-.story a i {font-style:normal;transition:transform .35s}
-.story a:hover i {transform:translate(4px,-4px) rotate(12deg)}
+.story a svg {transition:transform .35s}
+.story a:hover svg {transform:translate(4px,-4px) rotate(12deg)}
 .story :focus-visible {outline:3px solid currentColor;outline-offset:5px}
-.story .tag,.story small {font:500 clamp(11px,1vw,15px)/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
 .story h1,.story .end h2,.story .work h3 {font-weight:550;letter-spacing:-.07em;line-height:.96;text-wrap:balance}
 .story em {font-style:normal;color:var(--accent)}
 .story .go:hover {background:var(--accent);color:var(--paper)}
@@ -28,7 +27,6 @@
 .story footer a:last-child {margin-left:auto}
 @keyframes arrive {from {opacity:0;transform:translateY(45px) scale(.97)}}
 @keyframes drift {50% {translate:0 -12px}}
-@keyframes spin {to {rotate:360deg}}
 @media(prefers-reduced-motion:no-preference) {
  html {scroll-behavior:smooth}
 }
@@ -46,15 +44,13 @@
 .story h1 {font-size:clamp(52px,7.9vw,140px);letter-spacing:-.067em;line-height:1.02;max-width:19ch;font-weight:550;animation:arrive .85s both}
 .story .work p {font-size:clamp(17px,1.4vw,25px);line-height:1.4;max-width:42ch}
 .story .work .detail {margin-top:12px}
-.byline {display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:55px;flex-wrap:wrap}
-.byline a,.story .go {border:1px solid;border-radius:99px;padding:14px 22px}
 .story .go {margin-top:20px}
 .story .end h2 {font-size:clamp(70px,12vw,220px);font-weight:700}
 .story .skills h2 {font-weight:700;letter-spacing:-.075em}
+.story .skills dialog h2 {font-size:clamp(24px,3.5vw,28px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
 .story .skills button:hover {scale:1.06}
 .story .work button {transition:background .3s, color .3s, scale .3s}
 .story .work a:hover {color:inherit;transform:translateX(5px)}
-.story .work small {display:block}
 .story .work h3 {overflow-wrap:anywhere}
 .story .work h2 {font-weight:500}
 @media(max-width:760px){
@@ -70,10 +66,6 @@
 }
 
 .story footer {display:flex;align-items:center;gap:clamp(16px,3vw,54px);flex-wrap:wrap}
-.mark {width:100%;display:block;transition:rotate .9s cubic-bezier(.18,.8,.2,1)}
-.mark > g {transform-box:fill-box;transform-origin:center;animation:spin 50s linear infinite}
-.mark rect {transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
-.mark:hover {rotate:38deg}
 
 .story h1 {font-weight:500;max-width:18ch}
 .story h1 em {display:inline-block;animation:dot 1.2s ease-out}
@@ -83,11 +75,31 @@
 .slide:nth-child(2){background:#a6eafa;color:#0b2854}
 .slide:nth-child(3){background:#ff7143;color:#251625}
 .slide:nth-child(4){background:#26382d;color:#c5ff76}
-.slide .mark{order:1}
+.slide:nth-child(5){background:#24292f;color:#f0f6fc}
+.app-screen {
+    order:1;
+    place-self:end center;
+    width:min(26vw,364px);
+    height:auto;
+    aspect-ratio:1 / 1.82;
+    object-fit:cover;
+    object-position:top;
+    margin-bottom:-4.5vw;
+    border-radius:8% 8% 0 0 / 4.4% 4.4% 0 0;
+    box-shadow:0 0 0 clamp(5px,.52vw,8px) rgb(255 255 255 / 32%);
+}
+.github-card {grid-column:1 / -1;display:flex;width:100%;height:100%;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.story .github-card h3 {margin:0;font-size:clamp(42px,6vw,100px)}
+.story .github-card p {margin-top:14px}
+.story .github-card a {margin-top:22px}
 .story .slide h3 {font-size:clamp(38px,7vw,162px);letter-spacing:-.08em;font-weight:700}
 .story .slide .hook{font-size:clamp(21px,2.1vw,38px);letter-spacing:-.035em;line-height:1.14}
-.controls {display:flex;align-items:center;gap:12px;padding-top:20px}
-.controls small{margin-right:auto}
-.controls button{width:50px;height:50px;border:1px solid;border-radius:100%;font-size:26px}
+.controls {position:absolute;inset:50% -3vw auto;z-index:5;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.controls button{display:grid;width:50px;height:50px;place-items:center;border:1px solid currentColor;border-radius:100%;background:var(--paper);color:var(--ink);pointer-events:auto;transition:background .3s,color .3s,scale .3s}
 .controls button:hover{background:var(--ink);color:var(--paper)}
-@media(max-width:760px){.slide{display:flex;flex-direction:column;align-items:start;padding:7vw;gap:18px}.slide .mark{order:0;width:58%;align-self:center}.controls button{width:44px;height:44px}}
+@media(max-width:760px){
+    .slide{display:flex;flex-direction:column;align-items:start;padding:7vw;gap:36px}
+    .app-screen{width:min(62vw,288px);align-self:center;margin-block:auto -7vw;flex:none}
+    .controls{inset-inline:-5.5vw}
+    .controls button{width:44px;height:44px}
+}
