@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#95dac7"/><stop offset="1" stop-color="#105d56"/></linearGradient>
+<rect width="360" height="480" fill="url(#bg)"/>
+<rect x="57" y="63" width="260" height="340" rx="6" fill="#4a9d8a" transform="rotate(10 180 220)"/>
+<g transform="rotate(-9 180 220)">
+<rect x="52" y="48" width="260" height="352" rx="5" fill="#fffdf3"/>
+<text x="77" y="102" font-family="Georgia,serif" font-size="23" fill="#104b43">Klaudjo Shkurta</text>
+<text x="78" y="124" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#268776">ANDROID DEVELOPER</text>
+<path d="M77 144H286" stroke="#104b43"/>
+<path d="M77 174h75" stroke="#267366" stroke-width="7"/><path d="M77 191h205m-205 11h190m-190 11h151" stroke="#acc9c2" stroke-width="4"/>
+<path d="M77 249h75" stroke="#267366" stroke-width="7"/><path d="M77 266h205m-205 11h190m-190 11h151" stroke="#acc9c2" stroke-width="4"/>
+<path d="M77 324h75" stroke="#267366" stroke-width="7"/><path d="M77 341h205m-205 11h190m-190 11h151" stroke="#acc9c2" stroke-width="4"/></g>
+</svg>

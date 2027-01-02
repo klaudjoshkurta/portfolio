@@ -1,5 +1,5 @@
 import React from "react";
-import { RiArrowRightUpLine, RiDownloadLine } from "@remixicon/react";
+import { RiArrowRightUpLine } from "@remixicon/react";
 import type { Metadata } from "next";
 import Markdoc from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
@@ -205,61 +205,41 @@ export default async function Home() {
                             {
                                 label: "GitHub",
                                 url: content.githubUrl,
-                                sticker: "/images/stickers/github.svg",
-                                tilt: -10,
-                                color: "from-[#e6deff] to-[#c3aff8]",
+                                background: "url(/images/contact/github.svg)",
                             },
                             {
                                 label: "LinkedIn",
                                 url: content.linkedinUrl,
-                                sticker: "/images/stickers/linkedin.svg",
-                                tilt: 8,
-                                color: "from-[#d8f2ff] to-[#98ccff]",
+                                background: "url(/images/contact/linkedin.svg)",
                             },
                             {
                                 label: "Email",
                                 url: content.emailUrl,
-                                sticker: "/images/stickers/email.svg",
-                                tilt: -5,
-                                color: "from-[#ffe5c7] to-[#ffae94]",
+                                background: "url(/images/contact/email.svg)",
                             },
                             {
                                 label: "Download CV",
                                 url: "/Klaudjo_Shkurta_Android_Resume.pdf",
-                                sticker: "/images/stickers/cv.svg",
-                                tilt: 9,
-                                color: "from-[#e3f8c3] to-[#ade4c2]",
+                                background: "url(/images/contact/cv.svg)",
+                            },
+                            {
+                                label: "Let's build an app together",
+                                url: content.emailUrl,
+                                background: "url(/images/contact/build.svg)",
                             },
                         ] as const
                     ).map(
-                        ({ label, url, sticker, tilt, color }) =>
+                        ({ label, url, background }) =>
                             url && (
                                 <li key={label} className="aspect-3/4 w-[min(76vw,26rem)] shrink-0 snap-start">
                                     <a
                                         draggable={false}
                                         href={url}
                                         download={url.endsWith(".pdf") || undefined}
-                                        className={`group/profile relative isolate flex size-full flex-col overflow-hidden rounded-4xl bg-linear-to-b p-5 text-[#191927] lg:p-7 ${color}`}
-                                        style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
+                                        className="flex size-full items-end rounded-4xl bg-center bg-size-[100%_100%] p-5 text-3xl leading-tight font-medium tracking-tight text-white motion-safe:transition-[background-size] motion-safe:duration-500 motion-safe:hover:bg-size-[105%_105%] lg:p-7 lg:text-4xl"
+                                        style={{ backgroundImage: `linear-gradient(to top, rgb(9 5 31 / 82%), transparent 48%), ${background}` }}
                                     >
-                                        <span className="m-auto aspect-square w-[55%] rounded-full bg-white/20 shadow-[0_0_0_1.5rem_#ffffff26,0_0_0_3rem_#ffffff1a,0_0_0_4.5rem_#ffffff12]">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
-                                                src={sticker} draggable={false}
-                                                alt=""
-                                                className="sticker size-full object-contain group-hover/profile:scale-110 group-hover/profile:rotate-0 group-focus-visible/profile:scale-110 group-focus-visible/profile:rotate-0 motion-reduce:transition-none"
-                                            />
-                                        </span>
-                                        <span className="relative flex items-center justify-between gap-3 text-xl font-medium tracking-tight lg:text-2xl">
-                                            {label}
-                                            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/60">
-                                                {url.endsWith(".pdf") ? (
-                                                    <RiDownloadLine size={18} aria-hidden="true" />
-                                                ) : (
-                                                    <RiArrowRightUpLine size={18} aria-hidden="true" />
-                                                )}
-                                            </span>
-                                        </span>
+                                        <span className="text-balance">{label}</span>
                                     </a>
                                 </li>
                             ),
@@ -267,7 +247,7 @@ export default async function Home() {
                 </AppCarousel>
                 <h2
                     id="contact-cta-heading"
-                    className="mx-auto mt-12 max-w-[23ch] text-center md:mt-16 text-balance text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.05em]"
+                    className="mx-auto mt-20 max-w-[23ch] text-center md:mt-24 text-balance text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.05em]"
                 >
                     {content.contactHeading ||
                         "I enjoy building new things and improving what already exists."}
