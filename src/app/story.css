@@ -1,0 +1,105 @@
+
+.story { background:var(--paper); color:var(--ink); padding:0 6vw; overflow:clip; min-height:100vh }
+.story[data-theme=dark] { --paper:var(--night); --ink:var(--light); --accent:var(--bright) }
+@media(prefers-color-scheme:dark) {
+ .story[data-theme=system] { --paper:var(--night); --ink:var(--light); --accent:var(--bright) }
+}
+.story a,.story button {cursor:pointer}
+.story a {display:inline-flex;align-items:center;gap:12px;transition:color .25s,transform .35s,background .25s}
+.story a:hover {color:var(--accent);transform:translateY(-3px)}
+.story a:active,.story button:active {scale:.96}
+.story a svg {transition:transform .35s}
+.story a:hover svg {transform:translate(4px,-4px) rotate(12deg)}
+.story :focus-visible {outline:3px solid currentColor;outline-offset:5px}
+.story h1,.story .end h2,.story .work h3 {font-weight:550;letter-spacing:-.07em;line-height:.96;text-wrap:balance}
+.story em {font-style:normal;color:var(--accent)}
+.story .go:hover {background:var(--accent);color:var(--paper)}
+.story .work {position:relative}
+.story .work h3 {font-size:clamp(40px,5vw,100px);margin:18px 0}
+.story .work .hook {font-weight:550;margin-bottom:12px}
+.story .work .detail {opacity:.78}
+.story .work a {margin-top:20px;font-weight:600;border-bottom:1px solid;padding-block:6px}
+.story .skills,.story .end {padding:10vw 0 4vw}
+.story .skills h2 {font-size:clamp(48px,7vw,128px)}
+.story .skills dd {font-size:clamp(24px,2.7vw,49px)}
+.story .end h2 {font-size:clamp(48px,8vw,156px);max-width:18ch;margin:28px 0}
+.story footer {padding:36px 0 54px;border-top:1px solid;font-weight:500;margin-top:6vw}
+.story footer a:last-child {margin-left:auto}
+@keyframes arrive {from {opacity:0;transform:translateY(45px) scale(.97)}}
+@keyframes drift {50% {translate:0 -12px}}
+@media(prefers-reduced-motion:no-preference) {
+ html {scroll-behavior:smooth}
+}
+@media(max-width:760px) {
+ .story .skills,.story .end {padding-top:80px}
+ .story footer {gap:20px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .story *,.story *::before,.story *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.story {--paper:#f8f8f6;--ink:#191917;--accent:#cf3817;--night:#151514;--light:#f8f8f6;--bright:#ff805f;padding-top:36px}
+.story header {height:44px}
+.story .scene {min-height:clamp(460px,68svh,850px);display:grid;place-items:center;text-align:center;padding:64px 0}
+.story h1 {font-size:clamp(52px,7.9vw,140px);letter-spacing:-.067em;line-height:1.02;max-width:19ch;font-weight:550;animation:arrive .85s both}
+.story .work p {font-size:clamp(17px,1.4vw,25px);line-height:1.4;max-width:42ch}
+.story .work .detail {margin-top:12px}
+.story .go {margin-top:20px}
+.story .end h2 {font-size:clamp(70px,12vw,220px);font-weight:700}
+.story .skills h2 {font-weight:700;letter-spacing:-.075em}
+.story .skills dialog h2 {font-size:clamp(24px,3.5vw,28px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
+.story .skills button:hover {scale:1.06}
+.story .work button {transition:background .3s, color .3s, scale .3s}
+.story .work a:hover {color:inherit;transform:translateX(5px)}
+.story .work h3 {overflow-wrap:anywhere}
+.story .work h2 {font-weight:500}
+@media(max-width:760px){
+ .story {padding-top:22px}
+ .story .scene {min-height:clamp(340px,56svh,550px);padding:56px 0}
+ .story h1 {font-size:clamp(38px,11vw,74px)}
+ .story .byline{font-size:15px;margin-top:35px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ @supports(animation-timeline:view()) {
+ .story .skills dl>div,.story .end {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 36%}
+ }
+}
+
+.story footer {display:flex;align-items:center;gap:clamp(16px,3vw,54px);flex-wrap:wrap}
+
+.story h1 {font-weight:500;max-width:18ch}
+.story h1 em {display:inline-block;animation:dot 1.2s ease-out}
+@keyframes dot {0%,45%{transform:translateY(-.6em);opacity:0}70%{transform:translateY(0)}85%{transform:translateY(-.16em)}}
+.reel {display:flex;margin-inline:-6vw;padding:0 6vw;gap:1.75vw;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.slide {flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center;background:#2046df;color:white;border-radius:32px;padding:4.5vw;overflow:hidden}
+.slide:nth-child(2){background:#a6eafa;color:#0b2854}
+.slide:nth-child(3){background:#ff7143;color:#251625}
+.slide:nth-child(4){background:#26382d;color:#c5ff76}
+.slide:nth-child(5){background:#24292f;color:#f0f6fc}
+.app-screen {
+    order:1;
+    place-self:end center;
+    width:min(26vw,364px);
+    height:auto;
+    aspect-ratio:1 / 1.82;
+    object-fit:cover;
+    object-position:top;
+    margin-bottom:-4.5vw;
+    border-radius:8% 8% 0 0 / 4.4% 4.4% 0 0;
+    box-shadow:0 0 0 clamp(5px,.52vw,8px) rgb(255 255 255 / 32%);
+}
+.github-card {grid-column:1 / -1;display:flex;width:100%;height:100%;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.story .github-card h3 {margin:0;font-size:clamp(42px,6vw,100px)}
+.story .github-card p {margin-top:14px}
+.story .github-card a {margin-top:22px}
+.story .slide h3 {font-size:clamp(38px,7vw,162px);letter-spacing:-.08em;font-weight:700}
+.story .slide .hook{font-size:clamp(21px,2.1vw,38px);letter-spacing:-.035em;line-height:1.14}
+.controls {position:absolute;inset:50% -3vw auto;z-index:5;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.controls button{display:grid;width:50px;height:50px;place-items:center;border:1px solid currentColor;border-radius:100%;background:var(--paper);color:var(--ink);pointer-events:auto;transition:background .3s,color .3s,scale .3s}
+.controls button:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){
+    .slide{display:flex;flex-direction:column;align-items:start;padding:7vw;gap:36px}
+    .app-screen{width:min(62vw,288px);align-self:center;margin-block:auto -7vw;flex:none}
+    .controls{inset-inline:-5.5vw}
+    .controls button{width:44px;height:44px}
+}

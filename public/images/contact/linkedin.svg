@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#168ad5"/><stop offset="1" stop-color="#002856"/></linearGradient>
+<rect width="360" height="480" fill="url(#bg)"/>
+<g stroke="#abe7ff" stroke-width="1.6" stroke-opacity=".52" fill="none">
+<path d="M-5 75L83 109 204 40 315 86 372 21M-8 244L83 109 179 192 315 86 291 274 179 192 75 318-8 244 179 192 204 40 83 109 75 318 291 274 380 175 315 86M75 318L168 395 291 274 373 347M83 109L61-6M204 40L257-15"/>
+</g>
+<circle cx="83" cy="109" r="28" fill="#ffffff20"/><circle cx="83" cy="109" r="14" fill="#cbf0ff"/>
+<circle cx="204" cy="40" r="16" fill="#ffffff20"/><circle cx="204" cy="40" r="8" fill="#cbf0ff"/>
+<circle cx="315" cy="86" r="34" fill="#ffffff20"/><circle cx="315" cy="86" r="17" fill="#cbf0ff"/>
+<circle cx="179" cy="192" r="56" fill="#ffffff20"/><circle cx="179" cy="192" r="28" fill="#cbf0ff"/>
+<circle cx="291" cy="274" r="26" fill="#ffffff20"/><circle cx="291" cy="274" r="13" fill="#cbf0ff"/>
+<circle cx="75" cy="318" r="22" fill="#ffffff20"/><circle cx="75" cy="318" r="11" fill="#cbf0ff"/>
+</svg>

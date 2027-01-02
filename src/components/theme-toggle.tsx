@@ -1,8 +1,7 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
-
 import { useLayoutEffect, useRef } from "react";
+import { Moon, Sun } from "lucide-react";
 import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 
 function readSavedTheme(): Theme | null {
@@ -107,14 +106,16 @@ export default function ThemeToggle() {
                 revealTheme(page, next, event.currentTarget.getBoundingClientRect());
             }}
         >
-            <img
-                src="/images/stickers/sun.svg"
-                alt=""
+            <Sun
+                size={24}
+                strokeWidth={1.75}
+                aria-hidden="true"
                 className={`${sticker} rotate-(--tilt) [--tilt:-10deg] ${sunHidden}`}
             />
-            <img
-                src="/images/stickers/moon.svg"
-                alt=""
+            <Moon
+                size={24}
+                strokeWidth={1.75}
+                aria-hidden="true"
                 className={`${sticker} pointer-events-none rotate-90 scale-50 opacity-0 [--tilt:-12deg] ${moonShown} group-hover/toggle:scale-110! group-hover/toggle:rotate-0! group-focus-visible/toggle:scale-110! group-focus-visible/toggle:rotate-0!`}
             />
         </button>

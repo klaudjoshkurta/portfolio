@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a7d69d"/><stop offset="1" stop-color="#55ab86"/></linearGradient>
+<rect width="360" height="480" fill="url(#sky)"/>
+<path d="M-10 340Q160 340 145 240T390 110" stroke="#61bfea" stroke-width="52" fill="none"/>
+<g stroke="#fff4d6" stroke-width="16">
+<path d="M-20 20L390 350M-20 210L380 35M60 -20L340 510M-20 410L300 -10M0 265L380 410"/>
+</g>
+<path d="M-10 355Q20 225 180 260" stroke="#354abe" stroke-dasharray="6 16" stroke-linecap="round" stroke-width="8" fill="none"/>
+<circle cx="180" cy="260" r="16" fill="#232447"/>
+<path d="M180 260Q100 176 100 139A80 80 0 1 1 260 139Q260 176 180 260" fill="#ff5442"/>
+<circle cx="180" cy="139" r="47" fill="white"/>
+<path d="M147 139l12 -12 15 15 28 -31 12 12 -40 44" fill="#ff5442"/>
+</svg>

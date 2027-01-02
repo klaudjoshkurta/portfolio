@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+  <defs>
+    <linearGradient id="sky" x2=".22" y2="1">
+      <stop stop-color="#88e6ff"/>
+      <stop offset=".48" stop-color="#488cf6"/>
+      <stop offset="1" stop-color="#22236c"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fffadc"/>
+  </defs>
+  <rect width="360" height="480" fill="url(#sky)"/>
+  <g fill="white">
+    <path opacity=".32" d="M0 64Q41 52 52 89Q90 82 100 113H0Z"/>
+    <path opacity=".48" d="M360 167Q321 158 306 199Q278 192 261 219H360Z"/>
+    <path opacity=".2" d="M0 240Q34 224 54 262Q84 253 104 284H0Z"/>
+  </g>
+  <path d="M-10 296C67 331 142 288 98 264C64 245 61 327 141 227" fill="none" stroke="#fff" opacity=".75" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round"/>
+  <g stroke-linejoin="round">
+    <path d="M77 186L280 96L209 264L157 222L128 245L132 203Z" fill="#163780" opacity=".24" transform="translate(0 9)"/>
+    <path d="M77 186L280 96L209 264L157 222L128 245L132 203Z" fill="#fff" stroke="#fff" stroke-width="7"/>
+    <path d="M77 186L280 96L132 203Z" fill="#effaff"/>
+    <path d="M132 203L280 96L157 222L128 245Z" fill="#8fc2ff"/>
+    <path d="M128 245L150 216L157 222Z" fill="#4065bc"/>
+    <path d="M150 216L280 96L209 264Z" fill="#fff"/>
+  </g>
+  <use href="#star" transform="translate(255 65)"/>
+  <use href="#star" transform="translate(280 84) scale(.55)"/>
+  <use href="#star" transform="translate(51 160) scale(.7)"/>
+</svg>
